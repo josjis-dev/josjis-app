@@ -7,10 +7,11 @@
  * ============================================================
  *
  * PURPOSE:
- * Renders the shared navigation header for JosJis App.
+ * Renders the application header and navigation.
  *
  * FEATURES:
- * - Application branding
+ * - Official JosJis branding
+ * - Centralized logo source
  * - Responsive navigation
  * - Active page indicator
  * - Mobile navigation toggle
@@ -24,6 +25,7 @@ const HEADER_STYLE_ID = "josjis-app-header-style";
 
 const APP_NAME = "JosJis App";
 const APP_WEBSITE_URL = "https://josjis.dev/";
+const LOGO_URL = "https://josjis.dev/assets/images/josjis-logo-circle.png";
 
 const HEADER_STYLES = `
     #${HEADER_ID} .header-menu-toggle {
@@ -60,6 +62,14 @@ const HEADER_STYLES = `
 
     #${HEADER_ID} .header-menu-toggle[aria-expanded="true"] span:last-child {
         transform: translateY(-7px) rotate(-45deg);
+    }
+
+    #${HEADER_ID} .header-brand img {
+        display: block;
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        flex-shrink: 0;
     }
 
     #${HEADER_ID} .header-navigation {
@@ -103,7 +113,7 @@ const HEADER_STYLES = `
         }
 
         #${HEADER_ID} .header-navigation {
-            display: none;
+            display: none !important;
             width: 100%;
             flex-direction: column;
             align-items: stretch;
@@ -112,7 +122,7 @@ const HEADER_STYLES = `
         }
 
         #${HEADER_ID} .header-navigation.is-open {
-            display: flex;
+            display: flex !important;
         }
 
         #${HEADER_ID} .header-navigation a {
@@ -227,11 +237,6 @@ function loadHeaderStyles() {
 function createHeaderMarkup() {
     const currentPage = getCurrentPage();
 
-    const logoURL = new URL(
-        "assets/images/josjis-logo-circle.png",
-        window.location.origin + "/"
-    ).href;
-
     return `
         <header class="site-header">
 
@@ -243,7 +248,7 @@ function createHeaderMarkup() {
                     aria-label="${escapeHTML(APP_NAME)} Home"
                 >
                     <img
-                        src="${escapeHTML(logoURL)}"
+                        src="${escapeHTML(LOGO_URL)}"
                         alt="JosJis Logo"
                         width="42"
                         height="42"
@@ -251,7 +256,6 @@ function createHeaderMarkup() {
 
                     <span>${escapeHTML(APP_NAME)}</span>
                 </a>
-
 
                 <button
                     type="button"
@@ -264,7 +268,6 @@ function createHeaderMarkup() {
                     <span></span>
                     <span></span>
                 </button>
-
 
                 <nav
                     class="header-navigation"
@@ -334,13 +337,21 @@ function initializeMobileNavigation(container) {
         const isExpanded =
             toggle.getAttribute("aria-expanded") === "true";
 
-        toggle.setAttribute("aria-expanded", String(!isExpanded));
+        const nextState = !isExpanded;
 
-        navigation.classList.toggle("is-open", !isExpanded);
+        toggle.setAttribute("aria-expanded", String(nextState));
+        navigation.classList.toggle("is-open", nextState);
     });
 
     navigation.addEventListener("click", (event) => {
         if (event.target.closest("a")) {
+            toggle.setAttribute("aria-expanded", "false");
+            navigation.classList.remove("is-open");
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!container.contains(event.target)) {
             toggle.setAttribute("aria-expanded", "false");
             navigation.classList.remove("is-open");
         }
@@ -409,7 +420,8 @@ if (document.readyState === "loading") {
 
 /* ============================================================
    END OF APPLICATION HEADER
-   ============================================================ */
+   ============================================================
+ */
 
 export default {
     renderHeader
