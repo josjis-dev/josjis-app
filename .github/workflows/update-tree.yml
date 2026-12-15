@@ -1,0 +1,69 @@
+
+name: Update Repository Tree
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tree:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate tree.txt
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path(".")
+          ignored = {".git", "node_modules", "__pycache__"}
+          lines = ["."]
+
+          def walk(directory, prefix=""):
+              entries = sorted(
+                  [
+                      item for item in directory.iterdir()
+                      if item.name not in ignored
+                      and item.name != ".DS_Store"
+                  ],
+                  key=lambda item: (item.is_file(), item.name.lower())
+              )
+
+              for index, item in enumerate(entries):
+                  is_last = index == len(entries) - 1
+                  connector = "└── " if is_last else "├── "
+                  lines.append(prefix + connector + item.name)
+
+                  if item.is_dir():
+                      extension = "    " if is_last else "│   "
+                      walk(item, prefix + extension)
+
+          walk(root)
+
+          Path("tree.txt").write_text(
+              "\n".join(lines) + "\n",
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Commit updated tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add tree.txt
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update repository tree"
+            git push
+          else
+            echo "Repository tree is already up to date."
+          fi
