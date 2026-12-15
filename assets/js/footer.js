@@ -10,27 +10,27 @@
  * Provides the shared footer component for JosJis App.
  *
  * RESPONSIBILITIES:
- * 1. Load public information from the central configuration.
- * 2. Display JosJis application branding.
- * 3. Display application navigation links.
- * 4. Display official community links.
- * 5. Display the official JJS token contract address.
- * 6. Display blockchain network information.
- * 7. Load local application layout styles.
- * 8. Prevent duplicate footer initialization.
+ * - Load centralized public configuration.
+ * - Display application branding and navigation.
+ * - Display official community links.
+ * - Display the official JJS token contract.
+ * - Display blockchain network information.
+ * - Load shared application layout styles.
+ * - Prevent duplicate footer initialization.
  *
  * ARCHITECTURE:
  * - Independent from JosJis Core Modules.
- * - Uses the centralized public configuration.
- * - Designed for the app.josjis.dev domain.
+ * - Uses centralized public configuration.
+ * - Designed for app.josjis.dev.
  * - Supports automatic and manual initialization.
  *
  * ============================================================
  */
 
-// ============================================================
-// 1. CENTRAL SETTINGS
-// ============================================================
+
+/* ============================================================
+   1. CENTRAL SETTINGS
+   ============================================================ */
 
 const CONFIG_URL =
     "https://josjis.dev/config/app-config.json";
@@ -45,14 +45,14 @@ const STYLE_ID =
     "josjis-app-layout-style";
 
 
-// ============================================================
-// 2. CONFIGURATION LOADER
-// ============================================================
+/* ============================================================
+   2. CONFIGURATION LOADER
+   ============================================================ */
 
 let configPromise = null;
 
 /**
- * Load the centralized application configuration.
+ * Load centralized application configuration.
  *
  * @returns {Promise<Object>}
  */
@@ -101,9 +101,9 @@ async function loadCentralConfig() {
 }
 
 
-// ============================================================
-// 3. CONFIGURATION VALIDATION
-// ============================================================
+/* ============================================================
+   3. CONFIGURATION VALIDATION
+   ============================================================ */
 
 /**
  * Validate required public configuration values.
@@ -114,25 +114,15 @@ async function loadCentralConfig() {
 function validateConfiguration(config) {
 
     const requiredValues = [
-
         config?.app?.name,
-
         config?.app?.tagline,
-
         config?.app?.websiteUrl,
-
         config?.network?.name,
-
         config?.network?.explorer?.baseUrl,
-
         config?.contracts?.JJS_TOKEN,
-
         config?.social?.x,
-
         config?.social?.telegram,
-
         config?.social?.tiktok
-
     ];
 
     if (
@@ -142,23 +132,15 @@ function validateConfiguration(config) {
                 value.trim() === ""
         )
     ) {
-
         throw new Error(
             "Central application configuration is incomplete."
         );
-
     }
 
     validateHttpURL(config.app.websiteUrl);
-
-    validateHttpURL(
-        config.network.explorer.baseUrl
-    );
-
+    validateHttpURL(config.network.explorer.baseUrl);
     validateHttpURL(config.social.x);
-
     validateHttpURL(config.social.telegram);
-
     validateHttpURL(config.social.tiktok);
 
     if (
@@ -166,11 +148,9 @@ function validateConfiguration(config) {
             config.contracts.JJS_TOKEN
         )
     ) {
-
         throw new Error(
             "Invalid JJS token contract address."
         );
-
     }
 
     return true;
@@ -178,9 +158,9 @@ function validateConfiguration(config) {
 }
 
 
-// ============================================================
-// 4. URL VALIDATION
-// ============================================================
+/* ============================================================
+   4. URL VALIDATION
+   ============================================================ */
 
 /**
  * Validate an HTTP or HTTPS URL.
@@ -208,11 +188,9 @@ function validateHttpURL(value) {
         url.protocol !== "https:" &&
         url.protocol !== "http:"
     ) {
-
         throw new Error(
             "Only HTTP and HTTPS URLs are supported."
         );
-
     }
 
     return url;
@@ -220,9 +198,9 @@ function validateHttpURL(value) {
 }
 
 
-// ============================================================
-// 5. HTML ESCAPE HELPER
-// ============================================================
+/* ============================================================
+   5. HTML ESCAPE HELPER
+   ============================================================ */
 
 /**
  * Escape HTML special characters.
@@ -235,22 +213,20 @@ function escapeHTML(value) {
     return String(value ?? "").replace(
         /[&<>"']/g,
         character => ({
-
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#39;"
-
         })[character]
     );
 
 }
 
 
-// ============================================================
-// 6. URL HELPERS
-// ============================================================
+/* ============================================================
+   6. URL HELPERS
+   ============================================================ */
 
 /**
  * Generate an application URL.
@@ -307,12 +283,12 @@ function createContractURL(explorerURL, contractAddress) {
 }
 
 
-// ============================================================
-// 7. SHARED STYLE LOADER
-// ============================================================
+/* ============================================================
+   7. SHARED STYLE LOADER
+   ============================================================ */
 
 /**
- * Load local application layout styles.
+ * Load local shared application layout styles.
  *
  * @returns {Promise<void>}
  */
@@ -355,9 +331,7 @@ async function loadSharedStyles() {
         document.createElement("link");
 
     stylesheet.id = STYLE_ID;
-
     stylesheet.rel = "stylesheet";
-
     stylesheet.href = SHARED_STYLE_URL;
 
     const loadingPromise =
@@ -386,12 +360,12 @@ async function loadSharedStyles() {
 }
 
 
-// ============================================================
-// 8. FOOTER HTML GENERATOR
-// ============================================================
+/* ============================================================
+   8. FOOTER HTML GENERATOR
+   ============================================================ */
 
 /**
- * Generate the JosJis App footer markup.
+ * Generate application footer markup.
  *
  * @param {Object} config
  * @returns {string}
@@ -399,9 +373,7 @@ async function loadSharedStyles() {
 function generateFooterHTML(config) {
 
     const app = config.app;
-
     const network = config.network;
-
     const social = config.social;
 
     const contractAddress =
@@ -434,8 +406,6 @@ function generateFooterHTML(config) {
 
             <div class="footer-content">
 
-                <!-- BRAND -->
-
                 <div class="footer-brand">
 
                     <h3>
@@ -449,7 +419,7 @@ function generateFooterHTML(config) {
                     <p class="footer-description">
 
                         The official application platform
-                        of the JosJis ecosystem, built to provide
+                        of the JosJis ecosystem, providing
                         access to wallet-connected features
                         and blockchain applications.
 
@@ -457,8 +427,6 @@ function generateFooterHTML(config) {
 
                 </div>
 
-
-                <!-- APPLICATION -->
 
                 <div class="footer-links">
 
@@ -483,8 +451,6 @@ function generateFooterHTML(config) {
                 </div>
 
 
-                <!-- ECOSYSTEM -->
-
                 <div class="footer-links">
 
                     <h4>Ecosystem</h4>
@@ -492,34 +458,29 @@ function generateFooterHTML(config) {
                     <a
                         href="${escapeHTML(websitePageURL(""))}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         Official Website
-
                     </a>
 
                     <a
                         href="${escapeHTML(websitePageURL("tokenomics.html"))}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         Tokenomics
-
                     </a>
 
                     <a
                         href="${escapeHTML(websitePageURL("roadmap.html"))}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         Roadmap
-
                     </a>
 
                 </div>
 
-
-                <!-- COMMUNITY -->
 
                 <div class="footer-social">
 
@@ -528,36 +489,31 @@ function generateFooterHTML(config) {
                     <a
                         href="${escapeHTML(social.x)}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         X (Twitter)
-
                     </a>
 
                     <a
                         href="${escapeHTML(social.telegram)}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         Telegram
-
                     </a>
 
                     <a
                         href="${escapeHTML(social.tiktok)}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         TikTok
-
                     </a>
 
                 </div>
 
             </div>
 
-
-            <!-- OFFICIAL CONTRACT -->
 
             <div class="footer-contract">
 
@@ -572,10 +528,9 @@ function generateFooterHTML(config) {
                     <a
                         href="${escapeHTML(contractURL)}"
                         target="_blank"
-                        rel="noopener noreferrer">
-
+                        rel="noopener noreferrer"
+                    >
                         ${escapeHTML(contractAddress)}
-
                     </a>
 
                 </div>
@@ -590,18 +545,12 @@ function generateFooterHTML(config) {
             </div>
 
 
-            <!-- FOOTER BOTTOM -->
-
             <div class="footer-bottom">
 
                 <p>
-
                     &copy; ${currentYear}
-
                     ${escapeHTML(app.name)}.
-
                     All rights reserved.
-
                 </p>
 
                 <p>
@@ -617,12 +566,12 @@ function generateFooterHTML(config) {
 }
 
 
-// ============================================================
-// 9. FOOTER RENDERER
-// ============================================================
+/* ============================================================
+   9. FOOTER RENDERER
+   ============================================================ */
 
 /**
- * Render the application footer into a target container.
+ * Render the application footer.
  *
  * @param {string|Element} target
  * @returns {Promise<Element>}
@@ -636,23 +585,21 @@ export async function renderFooter(target = "body") {
         return existingFooter;
     }
 
+    const container =
+        typeof target === "string"
+            ? document.querySelector(target)
+            : target;
+
+    if (
+        !container ||
+        !container.appendChild
+    ) {
+        throw new Error(
+            "Footer target container was not found."
+        );
+    }
+
     try {
-
-        const container =
-            typeof target === "string"
-                ? document.querySelector(target)
-                : target;
-
-        if (
-            !container ||
-            !container.appendChild
-        ) {
-
-            throw new Error(
-                "Footer target container was not found."
-            );
-
-        }
 
         const config =
             await loadCentralConfig();
@@ -692,14 +639,10 @@ export async function renderFooter(target = "body") {
 }
 
 
-// ============================================================
-// 10. AUTOMATIC INITIALIZATION
-// ============================================================
+/* ============================================================
+   10. AUTOMATIC INITIALIZATION
+   ============================================================ */
 
-/**
- * Automatically render the footer when the page
- * contains a data-josjis-footer target.
- */
 async function initializeAutomaticFooter() {
 
     const target =
@@ -742,10 +685,15 @@ if (document.readyState === "loading") {
 }
 
 
-// ============================================================
-// 11. DEFAULT EXPORT
-// ============================================================
+/* ============================================================
+   11. DEFAULT EXPORT
+   ============================================================ */
 
 export default {
     renderFooter
 };
+
+
+/* ============================================================
+   END OF APPLICATION FOOTER
+   ============================================================ */
