@@ -9,6 +9,7 @@
 │   │   └── shared-layout.css
 │   └── js
 │       ├── app.js
+│       ├── components.js
 │       ├── footer.js
 │       └── header.js
 ├── 404.html
