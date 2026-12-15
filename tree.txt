@@ -8,6 +8,8 @@
 │   │   ├── dashboard.css
 │   │   └── shared-layout.css
 │   └── js
+│       ├── pages
+│       │   └── dashboard.js
 │       ├── app.js
 │       ├── components.js
 │       ├── footer.js
