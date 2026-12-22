@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,8 +141,8 @@
         <h1>JosJis App Test</h1>
 
         <p>
-            Diagnostic tools for testing the central configuration,
-            Core modules, AppKit, and wallet connection.
+            Diagnostic tools for testing central configuration,
+            Core modules, AppKit, and wallet session synchronization.
         </p>
 
         <section class="status">
@@ -164,6 +163,13 @@
             <div class="status-label">Network / Chain ID</div>
             <div class="status-value" id="networkStatus">
                 Not available
+            </div>
+        </section>
+
+        <section class="status">
+            <div class="status-label">Wallet Readiness</div>
+            <div class="status-value" id="walletReadiness">
+                Waiting...
             </div>
         </section>
 
@@ -199,6 +205,7 @@
         const walletStatus = document.getElementById("walletStatus");
         const walletAddress = document.getElementById("walletAddress");
         const networkStatus = document.getElementById("networkStatus");
+        const walletReadiness = document.getElementById("walletReadiness");
 
         const connectButton = document.getElementById("connectButton");
         const disconnectButton = document.getElementById("disconnectButton");
@@ -207,8 +214,10 @@
         const copyStatus = document.getElementById("copyStatus");
 
         let modal = null;
+        let wallet = null;
         let initialized = false;
-        let subscriptions = [];
+        let unsubscribeSession = null;
+        let currentSnapshot = null;
 
         function serialize(value) {
             try {
@@ -240,44 +249,63 @@
             });
         }
 
-        function getAddress() {
-            try {
-                return modal?.getAddress() || null;
-            } catch (error) {
-                logError("Unable to read wallet address.", error);
-                return null;
+        function normalizeChainId(value) {
+            if (typeof value === "number" && Number.isFinite(value)) {
+                return value;
             }
+
+            if (typeof value === "bigint") {
+                return Number(value);
+            }
+
+            if (typeof value === "string") {
+                const normalized = value.trim();
+
+                if (normalized.startsWith("eip155:")) {
+                    return normalizeChainId(
+                        normalized.split(":")[1]
+                    );
+                }
+
+                if (/^0x[0-9a-f]+$/i.test(normalized)) {
+                    return Number.parseInt(normalized, 16);
+                }
+
+                if (/^\d+$/.test(normalized)) {
+                    return Number(normalized);
+                }
+            }
+
+            return null;
         }
 
-        function getChainId() {
-            try {
-                return modal?.getChainId() ?? null;
-            } catch (error) {
-                logError("Unable to read chain ID.", error);
-                return null;
-            }
-        }
+        function updateButtons(snapshot = currentSnapshot) {
+            const connected = Boolean(snapshot?.connected);
 
-        function updateButtons(address) {
-            connectButton.disabled = !initialized || Boolean(address);
-            disconnectButton.disabled = !initialized || !address;
+            connectButton.disabled = !initialized || connected;
+            disconnectButton.disabled = !initialized || !connected;
             refreshButton.disabled = !initialized;
         }
 
-        function updateWalletDisplay() {
-            if (!modal) {
+        function updateWalletDisplay(snapshot) {
+            if (!snapshot) {
                 return;
             }
 
-            const address = getAddress();
-            const chainId = getChainId();
+            currentSnapshot = snapshot;
 
-            if (address) {
+            const connected = Boolean(snapshot.connected);
+            const address = snapshot.address ?? null;
+            const chainId = normalizeChainId(snapshot.chainId);
+            const isPolygon = chainId === 137;
+            const ready = Boolean(snapshot.ready);
+
+            if (connected && address) {
                 walletStatus.textContent = "Connected";
                 walletStatus.style.color = "#55d6a5";
                 walletAddress.textContent = address;
 
-                if (Number(chainId) === 137) {
+                if (isPolygon) {
                     networkStatus.textContent = "Polygon (Chain ID: 137)";
                     networkStatus.style.color = "#55d6a5";
                 } else {
@@ -293,77 +321,61 @@
                 networkStatus.style.color = "#b8b8ca";
             }
 
-            updateButtons(address);
+            if (!connected) {
+                walletReadiness.textContent = "Wallet not connected";
+                walletReadiness.style.color = "#ff7777";
+            } else if (!isPolygon) {
+                walletReadiness.textContent = "Wrong network";
+                walletReadiness.style.color = "#ffb45e";
+            } else if (ready) {
+                walletReadiness.textContent = "Ready";
+                walletReadiness.style.color = "#55d6a5";
+            } else {
+                walletReadiness.textContent = "Connected, checking readiness";
+                walletReadiness.style.color = "#ffb45e";
+            }
+
+            updateButtons(snapshot);
         }
 
-        function checkWallet() {
-            if (!modal) {
+        function handleSessionUpdate(snapshot, eventType = "session") {
+            if (!snapshot || typeof snapshot !== "object") {
+                log("Invalid wallet session update received.", snapshot);
                 return;
             }
 
-            const address = getAddress();
-            const chainId = getChainId();
+            updateWalletDisplay(snapshot);
 
-            if (address) {
-                log("Wallet connected.", {
-                    address,
-                    chainId,
-                    isPolygon: Number(chainId) === 137
-                });
-            } else {
-                log("Wallet is currently disconnected.");
-            }
-
-            updateWalletDisplay();
+            log(`Wallet session updated: ${eventType}`, {
+                connected: Boolean(snapshot.connected),
+                address: snapshot.address ?? null,
+                chainId: snapshot.chainId ?? null,
+                isPolygon: Boolean(snapshot.isPolygon),
+                correctNetwork: Boolean(snapshot.correctNetwork),
+                ready: Boolean(snapshot.ready)
+            });
         }
 
-        function registerSubscriptions() {
-            const handlers = [
-                {
-                    name: "subscribeState",
-                    callback: () => {
-                        log("AppKit state changed.");
-                        checkWallet();
-                    }
-                },
-                {
-                    name: "subscribeAccount",
-                    callback: (account) => {
-                        log("Account event received.", account);
-                        checkWallet();
-                    }
-                },
-                {
-                    name: "subscribeNetwork",
-                    callback: (network) => {
-                        log("Network event received.", network);
-                        checkWallet();
-                    }
+        function refreshWalletStatus() {
+            if (!wallet || typeof wallet.getSessionSnapshot !== "function") {
+                return;
+            }
+
+            try {
+                const snapshot = wallet.getSessionSnapshot();
+
+                if (snapshot) {
+                    updateWalletDisplay(snapshot);
+
+                    log("Wallet status refreshed.", {
+                        connected: Boolean(snapshot.connected),
+                        address: snapshot.address ?? null,
+                        chainId: snapshot.chainId ?? null,
+                        ready: Boolean(snapshot.ready)
+                    });
                 }
-            ];
-
-            for (const handler of handlers) {
-                if (typeof modal[handler.name] !== "function") {
-                    log(`Subscription unavailable: ${handler.name}`);
-                    continue;
-                }
-
-                try {
-                    const unsubscribe = modal[handler.name](
-                        handler.callback
-                    );
-
-                    if (typeof unsubscribe === "function") {
-                        subscriptions.push(unsubscribe);
-                    }
-
-                    log(`Subscription registered: ${handler.name}`);
-                } catch (error) {
-                    logError(
-                        `Subscription failed: ${handler.name}`,
-                        error
-                    );
-                }
+            } catch (error) {
+                logError("Unable to refresh wallet status.", error);
             }
         }
 
@@ -399,7 +411,6 @@
                 }
 
                 log("Polygon configuration validated.");
-
                 log("Loading central JosJis Core...");
 
                 const core = await import(
@@ -412,35 +423,73 @@
                     );
                 }
 
-                modal = core.AppKit.modal;
+                if (!core.Wallet) {
+                    throw new Error(
+                        "Wallet module is unavailable in central Core."
+                    );
+                }
 
-                const requiredMethods = [
-                    "open",
-                    "getAddress",
-                    "getChainId"
+                modal = core.AppKit.modal;
+                wallet = core.Wallet;
+
+                const requiredWalletMethods = [
+                    "getSessionSnapshot",
+                    "subscribeSession",
+                    "disconnectWallet"
                 ];
 
-                for (const method of requiredMethods) {
-                    if (typeof modal[method] !== "function") {
+                for (const method of requiredWalletMethods) {
+                    if (typeof wallet[method] !== "function") {
                         throw new Error(
-                            `Required AppKit method is unavailable: ${method}`
+                            `Required Wallet method is unavailable: ${method}`
                         );
                     }
 
-                    log(`AppKit method available: ${method}`);
+                    log(`Wallet method available: ${method}`);
                 }
 
-                registerSubscriptions();
+                if (typeof modal.open !== "function") {
+                    throw new Error(
+                        "AppKit open method is unavailable."
+                    );
+                }
+
+                log("Registering central wallet session subscription...");
+
+                unsubscribeSession = wallet.subscribeSession(
+                    (snapshot, eventType) => {
+                        handleSessionUpdate(snapshot, eventType);
+                    }
+                );
+
+                if (typeof unsubscribeSession === "function") {
+                    log("Wallet session subscription registered.");
+                } else {
+                    log(
+                        "Wallet session subscription registered without an unsubscribe function."
+                    );
+                }
 
                 initialized = true;
-                updateWalletDisplay();
 
-                log("AppKit initialization successful.");
-                checkWallet();
+                const initialSnapshot = wallet.getSessionSnapshot();
+
+                if (initialSnapshot) {
+                    updateWalletDisplay(initialSnapshot);
+                    log("Initial wallet session loaded.", initialSnapshot);
+                }
+
+                log("Application initialization successful.");
 
             } catch (error) {
                 initialized = false;
-                updateWalletDisplay();
+
+                walletStatus.textContent = "Initialization failed";
+                walletStatus.style.color = "#ff7777";
+
+                walletReadiness.textContent = "Unavailable";
+                walletReadiness.style.color = "#ff7777";
+
                 updateButtons(null);
 
                 logError("Application initialization failed.", error);
@@ -462,68 +511,60 @@
                 });
 
                 log("Wallet connection interface opened.");
-                checkWallet();
+                log("Waiting for wallet session events...");
 
             } catch (error) {
                 logError("Unable to open wallet connection.", error);
             } finally {
-                updateWalletDisplay();
+                updateButtons();
             }
         });
 
         disconnectButton.addEventListener("click", async () => {
-            if (!initialized || !modal) {
+            if (!initialized || !wallet) {
                 return;
             }
 
             disconnectButton.disabled = true;
 
             try {
-                if (typeof modal.disconnect !== "function") {
-                    throw new Error(
-                        "AppKit disconnect method is unavailable."
-                    );
-                }
-
                 log("Disconnecting wallet...");
 
-                await modal.disconnect();
+                await wallet.disconnectWallet();
 
-                log("Disconnect request completed.");
-                checkWallet();
+                log("Wallet disconnect request completed.");
 
             } catch (error) {
                 logError("Wallet disconnection failed.", error);
             } finally {
-                updateWalletDisplay();
+                updateButtons();
             }
         });
 
         refreshButton.addEventListener("click", () => {
             log("Manual wallet status refresh requested.");
-            checkWallet();
+            refreshWalletStatus();
         });
 
         copyButton.addEventListener("click", async () => {
-            const text = output.textContent;
-
             try {
-                await navigator.clipboard.writeText(text);
+                await navigator.clipboard.writeText(output.textContent);
 
                 copyStatus.textContent = "Output copied to clipboard.";
                 log("Diagnostic output copied to clipboard.");
 
             } catch (error) {
                 logError("Clipboard copy failed.", error);
+
                 copyStatus.textContent =
                     "Copy failed. Please select and copy the output manually.";
             }
         });
 
         window.addEventListener("beforeunload", () => {
-            for (const unsubscribe of subscriptions) {
+            if (typeof unsubscribeSession === "function") {
                 try {
-                    unsubscribe();
+                    unsubscribeSession();
                 } catch {
                     // Ignore cleanup errors.
                 }
