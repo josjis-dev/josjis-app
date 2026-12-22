@@ -1,30 +1,3 @@
-
-/**
- * ============================================================
- * PROJECT: JOSJIS APP
- * MODULE: MY ASSETS
- * FILE: assets/css/my-assets.css
- * ============================================================
- *
- * PURPOSE:
- * Provides styling for the My Assets page.
- *
- * COMPONENTS:
- * - Assets hero
- * - Wallet connection panel
- * - Network information
- * - Token balance cards
- * - Contract information
- * - Application navigation
- *
- * DEPENDENCIES:
- * - Central shared layout stylesheet.
- */
-
-/* ============================================================
-   1. DESIGN VARIABLES
-   ============================================================ */
-
 :root {
     --assets-primary: var(--josjis-primary, #8b5cf6);
     --assets-primary-hover: var(--josjis-primary-hover, #a78bfa);
@@ -48,9 +21,7 @@
     --assets-content-width: 1100px;
 }
 
-/* ============================================================
-   2. BASE STYLES
-   ============================================================ */
+/* Base Styles */
 
 *,
 *::before,
@@ -65,10 +36,8 @@ html {
 body {
     min-width: 320px;
     margin: 0;
-
     background: var(--assets-background);
     color: var(--assets-text);
-
     font-family:
         Inter,
         system-ui,
@@ -102,9 +71,7 @@ img {
     max-width: 100%;
 }
 
-/* ============================================================
-   3. ACCESSIBILITY
-   ============================================================ */
+/* Accessibility */
 
 button:focus-visible,
 a:focus-visible {
@@ -112,29 +79,22 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
-/* ============================================================
-   4. PAGE CONTAINER
-   ============================================================ */
+/* Page Container */
 
 .assets-container {
     width: 100%;
     max-width: var(--assets-content-width);
-
     margin: 0 auto;
     padding-right: 20px;
     padding-left: 20px;
 }
 
-/* ============================================================
-   5. HERO SECTION
-   ============================================================ */
+/* Hero Section */
 
 .assets-hero {
     width: 100%;
     padding: 75px 0 55px;
-
     text-align: center;
-
     background:
         radial-gradient(
             circle at 50% 0%,
@@ -145,9 +105,7 @@ a:focus-visible {
 
 .assets-eyebrow {
     display: inline-block;
-
     color: var(--assets-accent);
-
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 3px;
@@ -156,9 +114,7 @@ a:focus-visible {
 
 .assets-hero h1 {
     margin: 15px 0;
-
     color: var(--assets-text);
-
     font-size: clamp(36px, 7vw, 54px);
     font-weight: 800;
     line-height: 1.2;
@@ -172,16 +128,12 @@ a:focus-visible {
 .assets-hero p {
     max-width: 680px;
     margin: 15px auto 0;
-
     color: var(--assets-muted);
-
     font-size: 15px;
     line-height: 1.8;
 }
 
-/* ============================================================
-   6. MAIN CONTENT
-   ============================================================ */
+/* Main Content */
 
 #main-content {
     width: 100%;
@@ -192,16 +144,13 @@ a:focus-visible {
     scroll-margin-top: 100px;
 }
 
-/* ============================================================
-   7. WALLET PANEL
-   ============================================================ */
+/* Wallet Panel */
 
 .assets-wallet-panel {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-
     gap: 22px;
 
     width: 100%;
@@ -217,7 +166,6 @@ a:focus-visible {
 
     border: 1px solid var(--assets-border);
     border-radius: 18px;
-
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
 }
 
@@ -228,11 +176,8 @@ a:focus-visible {
 
 .assets-section-label {
     display: block;
-
     margin-bottom: 9px;
-
     color: var(--assets-accent);
-
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -240,31 +185,24 @@ a:focus-visible {
 
 .assets-wallet-information h2 {
     margin: 0 0 8px;
-
     color: var(--assets-text);
-
     font-size: 23px;
     font-weight: 750;
 }
 
 .assets-wallet-information p {
     margin: 0 0 13px;
-
     color: var(--assets-muted);
-
     font-size: 14px;
     line-height: 1.7;
 }
 
 .assets-wallet-address {
     max-width: 100%;
-
     color: var(--assets-primary-hover);
-
     font-size: 13px;
     font-weight: 600;
     line-height: 1.8;
-
     overflow-wrap: anywhere;
     word-break: break-word;
 }
@@ -276,9 +214,7 @@ a:focus-visible {
     gap: 10px;
 }
 
-/* ============================================================
-   8. BUTTONS
-   ============================================================ */
+/* Buttons */
 
 .assets-button {
     display: inline-flex;
@@ -309,7 +245,6 @@ a:focus-visible {
             var(--assets-primary),
             #6e35c5
         );
-
     color: #ffffff;
 }
 
@@ -320,23 +255,18 @@ a:focus-visible {
             var(--assets-primary-hover),
             var(--assets-primary)
         );
-
     transform: translateY(-2px);
 }
 
 .assets-button-secondary {
     background: transparent;
-
     color: var(--assets-muted);
-
     border-color: var(--assets-border);
 }
 
 .assets-button-secondary:hover:not(:disabled) {
     color: var(--assets-primary-hover);
-
     border-color: var(--assets-primary);
-
     background: rgba(139, 92, 246, 0.07);
 }
 
@@ -344,18 +274,14 @@ a:focus-visible {
     transform: none;
 }
 
-/* ============================================================
-   9. STATUS MESSAGES
-   ============================================================ */
+/* Status Messages */
 
 .assets-status {
     width: 100%;
     min-height: 20px;
-
     margin-top: 12px;
 
     color: var(--assets-muted);
-
     font-size: 13px;
     line-height: 1.7;
 
@@ -374,14 +300,11 @@ a:focus-visible {
     color: var(--assets-warning);
 }
 
-/* ============================================================
-   10. NETWORK INFORMATION
-   ============================================================ */
+/* Network Information */
 
 .assets-network-panel {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 15px;
 
     width: 100%;
@@ -389,7 +312,6 @@ a:focus-visible {
     padding: 22px;
 
     background: var(--assets-surface);
-
     border: 1px solid var(--assets-border);
     border-radius: var(--assets-radius);
 }
@@ -398,28 +320,22 @@ a:focus-visible {
     display: flex;
     flex-direction: column;
     gap: 8px;
-
     min-width: 0;
 }
 
 .assets-network-item span {
     color: var(--assets-muted);
-
     font-size: 12px;
 }
 
 .assets-network-item strong {
     color: var(--assets-text);
-
     font-size: 15px;
     font-weight: 700;
-
     overflow-wrap: anywhere;
 }
 
-/* ============================================================
-   11. ASSET SECTION HEADING
-   ============================================================ */
+/* Asset Section Heading */
 
 .assets-list-section {
     width: 100%;
@@ -430,37 +346,27 @@ a:focus-visible {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-
     gap: 15px;
-
     margin-bottom: 20px;
 }
 
 .assets-section-heading h2 {
     margin: 0;
-
     color: var(--assets-text);
-
     font-size: 25px;
     font-weight: 750;
 }
 
-/* ============================================================
-   12. ASSET GRID
-   ============================================================ */
+/* Asset Grid */
 
 .assets-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 18px;
-
     width: 100%;
 }
 
-/* ============================================================
-   13. ASSET CARDS
-   ============================================================ */
+/* Asset Cards */
 
 .asset-card {
     display: flex;
@@ -470,7 +376,6 @@ a:focus-visible {
     padding: 24px;
 
     background: var(--assets-surface);
-
     border: 1px solid var(--assets-border);
     border-radius: var(--assets-radius);
 
@@ -482,73 +387,60 @@ a:focus-visible {
 
 .asset-card:hover {
     background: var(--assets-surface-light);
-
     border-color: rgba(139, 92, 246, 0.45);
-
     transform: translateY(-3px);
 }
 
-/* ============================================================
-   14. ASSET IDENTITY
-   ============================================================ */
+/* Asset Identity and Logos */
 
 .asset-identity {
     display: flex;
     align-items: center;
-    gap: 14px;
-
+    gap: 13px;
     min-width: 0;
 }
 
 .asset-logo-wrap {
     position: relative;
-    flex: 0 0 48px;
-
-    width: 48px;
-    height: 48px;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
 }
 
 .asset-logo {
     display: block;
-
-    width: 100%;
-    height: 100%;
-
+    width: 40px;
+    height: 40px;
     object-fit: contain;
 
     background: rgba(255, 255, 255, 0.05);
-
     border: 1px solid var(--assets-border);
     border-radius: 50%;
 }
 
 .network-badge {
     position: absolute;
-    right: -4px;
-    bottom: -4px;
+    right: -3px;
+    bottom: -3px;
     z-index: 1;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 20px;
-    height: 20px;
-
+    width: 16px;
+    height: 16px;
     overflow: hidden;
 
     background: #ffffff;
-
-    border: 2px solid var(--assets-surface);
+    border: 1.5px solid var(--assets-surface);
     border-radius: 50%;
 }
 
 .network-badge img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: contain;
     border-radius: 50%;
 }
@@ -559,58 +451,45 @@ a:focus-visible {
 
 .asset-information h3 {
     margin: 0 0 5px;
-
     color: var(--assets-text);
-
     font-size: 16px;
     font-weight: 750;
     line-height: 1.4;
-
     overflow-wrap: anywhere;
 }
 
 .asset-information span {
     color: var(--assets-muted);
-
     font-size: 13px;
     font-weight: 600;
 }
 
-/* ============================================================
-   15. ASSET BALANCES
-   ============================================================ */
+/* Asset Balances */
 
 .asset-balance {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-
     gap: 8px;
-
     margin: 27px 0 22px;
 }
 
 .asset-balance strong {
     color: var(--assets-primary-hover);
-
     font-size: clamp(23px, 4vw, 30px);
     font-weight: 800;
     line-height: 1.3;
-
     overflow-wrap: anywhere;
     word-break: break-word;
 }
 
 .asset-balance span {
     color: var(--assets-muted);
-
     font-size: 13px;
     font-weight: 700;
 }
 
-/* ============================================================
-   16. CONTRACT INFORMATION
-   ============================================================ */
+/* Contract Information */
 
 .asset-contract {
     width: 100%;
@@ -618,18 +497,14 @@ a:focus-visible {
     padding: 14px;
 
     background: var(--assets-background);
-
     border: 1px solid var(--assets-border);
     border-radius: 10px;
 }
 
 .asset-contract > span {
     display: block;
-
     margin-bottom: 9px;
-
     color: var(--assets-muted);
-
     font-size: 11px;
     font-weight: 600;
 }
@@ -638,32 +513,25 @@ a:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 10px;
-
     min-width: 0;
 }
 
 .asset-contract code {
     min-width: 0;
-
     color: var(--assets-text);
-
     font-family: "SFMono-Regular", Consolas, monospace;
     font-size: 11px;
     line-height: 1.7;
-
     overflow-wrap: anywhere;
     word-break: break-all;
 }
 
 .asset-copy-button {
     flex: 0 0 auto;
-
     padding: 6px 10px;
 
     background: rgba(139, 92, 246, 0.12);
-
     color: var(--assets-primary-hover);
 
     border: 1px solid rgba(139, 92, 246, 0.25);
@@ -679,7 +547,6 @@ a:focus-visible {
 
 .asset-copy-button:hover:not(:disabled) {
     background: rgba(139, 92, 246, 0.22);
-
     border-color: var(--assets-primary);
 }
 
@@ -688,20 +555,16 @@ a:focus-visible {
     opacity: 0.45;
 }
 
-/* ============================================================
-   17. EXPLORER LINKS
-   ============================================================ */
+/* Explorer Links */
 
 .asset-explorer-link {
     display: inline-flex;
     align-items: center;
-
     align-self: flex-start;
 
     margin-top: 17px;
 
     color: var(--assets-primary-hover);
-
     font-size: 12px;
     font-weight: 700;
 
@@ -714,48 +577,38 @@ a:focus-visible {
     text-underline-offset: 4px;
 }
 
-/* ============================================================
-   18. INFORMATION PANEL
-   ============================================================ */
+/* Information Panel */
 
 .assets-information-panel {
     margin-top: 38px;
     padding: 25px;
 
     background: var(--assets-surface);
-
     border: 1px solid var(--assets-border);
     border-radius: var(--assets-radius);
 }
 
 .assets-information-panel h2 {
     margin: 0 0 13px;
-
     color: var(--assets-primary-hover);
-
     font-size: 20px;
     font-weight: 750;
 }
 
 .assets-information-panel p {
     margin: 9px 0 0;
-
     color: var(--assets-muted);
-
     font-size: 13px;
     line-height: 1.8;
 }
 
-/* ============================================================
-   19. PAGE NAVIGATION
-   ============================================================ */
+/* Page Navigation */
 
 .assets-navigation {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-
     gap: 15px;
 
     margin-top: 30px;
@@ -766,10 +619,8 @@ a:focus-visible {
 
 .assets-navigation a {
     color: var(--assets-primary-hover);
-
     font-size: 13px;
     font-weight: 700;
-
     transition: color var(--assets-transition);
 }
 
@@ -779,9 +630,7 @@ a:focus-visible {
     text-underline-offset: 4px;
 }
 
-/* ============================================================
-   20. TABLET RESPONSIVE
-   ============================================================ */
+/* Tablet Responsive */
 
 @media (max-width: 760px) {
 
@@ -809,12 +658,9 @@ a:focus-visible {
     .assets-wallet-actions .assets-button {
         flex: 1 1 auto;
     }
-
 }
 
-/* ============================================================
-   21. MOBILE RESPONSIVE
-   ============================================================ */
+/* Mobile Responsive */
 
 @media (max-width: 520px) {
 
@@ -893,12 +739,9 @@ a:focus-visible {
         flex-direction: column;
         align-items: flex-start;
     }
-
 }
 
-/* ============================================================
-   22. REDUCED MOTION
-   ============================================================ */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -910,5 +753,4 @@ a:focus-visible {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
     }
-
 }
