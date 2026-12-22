@@ -5,21 +5,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0c0914">
+    <meta name="color-scheme" content="dark">
 
-    <title>404 - Page Not Found | JosJis</title>
+    <title>404 - Page Not Found | JosJis App</title>
 
     <meta
         name="description"
-        content="The page you are looking for could not be found. Return to the official JosJis website."
+        content="The requested page could not be found on the JosJis application."
     >
 
     <meta name="robots" content="noindex, follow">
 
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png"
+        href="https://josjis.dev/assets/images/josjis-logo-circle.png">
+
     <link rel="stylesheet" href="/assets/css/404.css">
 
-    <script type="module" src="/assets/js/header.js"></script>
-    <script type="module" src="/assets/js/footer.js"></script>
+    <script
+        type="module"
+        src="https://josjis.dev/assets/js/header.js"
+    ></script>
+
+    <script
+        type="module"
+        src="https://josjis.dev/assets/js/footer.js"
+    ></script>
 </head>
 
 <body>
@@ -33,7 +43,7 @@
             <div class="error-content">
 
                 <span class="error-label">
-                    JOSJIS WEBSITE
+                    JOSJIS APPLICATION
                 </span>
 
                 <div class="error-code" aria-hidden="true">
@@ -45,28 +55,38 @@
                 </h1>
 
                 <p class="error-description">
-                    Sorry, the page you're looking for doesn't exist
-                    or may have been moved.
+                    The page you are looking for doesn't exist,
+                    may have been moved, or is temporarily unavailable.
                 </p>
 
                 <div class="error-actions">
 
-                    <a href="/" class="error-button error-button-primary">
-                        Back to Home
+                    <a
+                        href="/"
+                        class="error-button error-button-primary"
+                    >
+                        App Home
                     </a>
 
-                    <button
-                        type="button"
+                    <a
+                        href="/dashboard.html"
                         class="error-button error-button-secondary"
-                        id="backButton"
                     >
-                        Go Back
-                    </button>
+                        Open Dashboard
+                    </a>
 
                 </div>
 
+                <button
+                    type="button"
+                    class="error-back-button"
+                    id="backButton"
+                >
+                    Go Back
+                </button>
+
                 <p class="error-reference">
-                    Error Code: 404
+                    ERROR CODE: 404
                 </p>
 
             </div>
