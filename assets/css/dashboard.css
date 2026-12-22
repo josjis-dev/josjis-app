@@ -17,7 +17,7 @@
  * - Contract information
  *
  * DEPENDENCIES:
- * - assets/css/shared-layout.css
+ * - Central shared layout stylesheet loaded by shared components.
  *
  * ============================================================
  */
@@ -70,6 +70,7 @@ body {
     margin: 0;
     background: var(--dashboard-background);
     color: var(--dashboard-text);
+
     font-family:
         Inter,
         system-ui,
@@ -92,42 +93,8 @@ button:disabled {
    3. ACCESSIBILITY
    ============================================================ */
 
-.skip-link {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    z-index: 9999;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 12px 18px;
-
-    background: var(--dashboard-primary);
-    color: #ffffff;
-
-    border-radius: 8px;
-
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-
-    transform: translateY(-150%);
-    transition: transform var(--dashboard-transition);
-}
-
-.skip-link:focus {
-    transform: translateY(0);
-}
-
-#main-content:focus {
-    outline: none;
-}
-
 .primary-btn:focus-visible,
-.secondary-btn:focus-visible,
-.skip-link:focus-visible {
+.secondary-btn:focus-visible {
     outline: 2px solid var(--dashboard-accent);
     outline-offset: 4px;
 }
@@ -637,7 +604,6 @@ button:disabled {
         scroll-behavior: auto;
     }
 
-    .skip-link,
     .primary-btn,
     .secondary-btn,
     .dashboard-grid .card {
