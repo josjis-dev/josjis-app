@@ -1,27 +1,4 @@
 
-<!--
-  ============================================================
-  Project: josjis
-  File: 404.html
-  Description: Custom not-found page for JosJis App.
-
-  Responsibilities:
-  - Display a custom 404 error page.
-  - Provide navigation to existing application pages.
-  - Integrate shared application header and footer.
-
-  Dependencies:
-  - assets/css/shared-layout.css
-  - assets/css/app.css
-  - assets/js/header.js
-  - assets/js/footer.js
-
-  Architecture:
-  - Semantic HTML
-  - Shared layout integration
-  ============================================================
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,131 +6,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0c0914">
 
-    <title>404 - Page Not Found | JosJis App</title>
+    <title>404 - Page Not Found | JosJis</title>
 
     <meta
         name="description"
-        content="The page you are looking for could not be found. Return to JosJis App and continue exploring the ecosystem."
+        content="The page you are looking for could not be found. Return to the official JosJis website."
     >
 
     <meta name="robots" content="noindex, follow">
 
-    <link
-        rel="icon"
-        type="image/png"
-        href="https://josjis.dev/assets/images/josjis-logo-circle.png"
-    >
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/404.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Shared Styles -->
-    <link rel="stylesheet" href="/assets/css/shared-layout.css">
-    <link rel="stylesheet" href="/assets/css/app.css">
-
-    <!-- Shared Components -->
     <script type="module" src="/assets/js/header.js"></script>
     <script type="module" src="/assets/js/footer.js"></script>
 </head>
 
 <body>
 
-    <!-- Accessibility -->
-    <a class="skip-link" href="#main-content">
-        Skip to main content
-    </a>
-
-    <!-- Shared Header -->
     <div data-josjis-header></div>
 
-    <!-- Main Content -->
-    <main id="main-content" tabindex="-1">
+    <main class="error-main">
 
-        <section
-            class="error-hero"
-            aria-labelledby="error-title"
-        >
+        <section class="error-section" aria-labelledby="error-title">
 
             <div class="error-content">
 
-                <p class="error-tag">
-                    JOSJIS APP
-                </p>
+                <span class="error-label">
+                    JOSJIS WEBSITE
+                </span>
 
-                <h1 class="error-code">
+                <div class="error-code" aria-hidden="true">
                     404
+                </div>
+
+                <h1 id="error-title">
+                    Page Not Found
                 </h1>
 
-                <h2 id="error-title" class="error-title">
-                    Page Not Found
-                </h2>
-
-                <p class="error-message">
-                    Oops! The page you are looking for doesn't exist,
-                    may have been moved, or the link may be incorrect.
-                    You can return to JosJis App and continue exploring
-                    the available Web3 applications.
+                <p class="error-description">
+                    Sorry, the page you're looking for doesn't exist
+                    or may have been moved.
                 </p>
 
-                <nav
-                    class="error-actions"
-                    aria-label="Error page navigation"
-                >
+                <div class="error-actions">
 
-                    <a
-                        href="/"
-                        class="error-button error-button-primary"
-                    >
-                        Back to App Home
+                    <a href="/" class="error-button error-button-primary">
+                        Back to Home
                     </a>
 
-                    <a
-                        href="/dashboard.html"
+                    <button
+                        type="button"
                         class="error-button error-button-secondary"
+                        id="backButton"
                     >
-                        Open Dashboard
-                    </a>
+                        Go Back
+                    </button>
 
-                </nav>
+                </div>
+
+                <p class="error-reference">
+                    Error Code: 404
+                </p>
 
             </div>
 
         </section>
 
-        <section
-            class="error-info"
-            aria-labelledby="error-info-title"
-        >
-
-            <h2 id="error-info-title">
-                Looking for something?
-            </h2>
-
-            <p>
-                Explore the JosJis ecosystem through the official
-                website or return to the application dashboard.
-            </p>
-
-            <a
-                href="https://josjis.dev/"
-                class="error-website-link"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Visit Official JosJis Website
-            </a>
-
-        </section>
-
     </main>
 
-    <!-- Shared Footer -->
     <div data-josjis-footer></div>
+
+    <script type="module">
+        const backButton = document.getElementById("backButton");
+
+        backButton?.addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+                return;
+            }
+
+            window.location.assign("/");
+        });
+    </script>
 
 </body>
 </html>
