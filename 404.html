@@ -1,3 +1,27 @@
+
+<!--
+  ============================================================
+  Project: josjis
+  File: 404.html
+  Description: Custom not-found page for JosJis App.
+
+  Responsibilities:
+  - Display a custom 404 error page.
+  - Provide navigation to existing application pages.
+  - Integrate shared application header and footer.
+
+  Dependencies:
+  - assets/css/shared-layout.css
+  - assets/css/app.css
+  - assets/js/header.js
+  - assets/js/footer.js
+
+  Architecture:
+  - Semantic HTML
+  - Shared layout integration
+  ============================================================
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,8 +38,6 @@
 
     <meta name="robots" content="noindex, follow">
 
-    <link rel="canonical" href="https://app.josjis.dev/404.html">
-
     <link
         rel="icon"
         type="image/png"
@@ -30,263 +52,108 @@
         rel="stylesheet"
     >
 
+    <!-- Shared Styles -->
     <link rel="stylesheet" href="/assets/css/shared-layout.css">
     <link rel="stylesheet" href="/assets/css/app.css">
 
+    <!-- Shared Components -->
     <script type="module" src="/assets/js/header.js"></script>
     <script type="module" src="/assets/js/footer.js"></script>
-
-    <style>
-        .error-hero {
-            min-height: 65vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 80px 20px;
-
-            background:
-                radial-gradient(
-                    circle at top,
-                    #352052 0%,
-                    #0c0914 65%
-                );
-        }
-
-        .error-content {
-            width: 100%;
-            max-width: 700px;
-            margin: auto;
-        }
-
-        .error-tag {
-            color: var(--app-purple-light, #bd91ff);
-            letter-spacing: 4px;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        .error-code {
-            font-size: clamp(100px, 22vw, 190px);
-            font-weight: 900;
-            line-height: 1;
-            margin: 20px 0;
-            color: var(--app-purple-light, #bd91ff);
-
-            text-shadow:
-                0 0 25px rgba(167, 139, 250, 0.25);
-        }
-
-        .error-title {
-            font-size: clamp(25px, 5vw, 38px);
-            margin-bottom: 18px;
-            color: #ffffff;
-        }
-
-        .error-message {
-            color: var(--app-muted, #a49bad);
-            max-width: 550px;
-            margin: 0 auto 30px;
-            line-height: 1.8;
-        }
-
-        .error-actions {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .error-button {
-            display: inline-block;
-            padding: 13px 26px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            transition: transform 0.2s ease;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .error-button-primary {
-            background: linear-gradient(
-                135deg,
-                #8b5cf6,
-                #6d28d9
-            );
-
-            color: #ffffff;
-            border: 1px solid #a78bfa;
-        }
-
-        .error-button-secondary {
-            background: transparent;
-            color: var(--app-purple-light, #bd91ff);
-            border: 1px solid var(--app-purple, #9b5cff);
-        }
-
-        .error-button:hover {
-            transform: translateY(-3px);
-        }
-
-        .error-button:focus-visible {
-            outline: 2px solid #bd91ff;
-            outline-offset: 4px;
-        }
-
-        .error-info {
-            max-width: 650px;
-            margin: 0 auto 60px;
-            padding: 28px;
-
-            background: var(--app-card, #171222);
-            border: 1px solid var(--app-border, #30243f);
-            border-radius: 15px;
-
-            text-align: center;
-        }
-
-        .error-info h2 {
-            color: var(--app-purple-light, #bd91ff);
-            font-size: 22px;
-            margin-bottom: 12px;
-        }
-
-        .error-info p {
-            color: var(--app-muted, #a49bad);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        @media (max-width: 600px) {
-            .error-hero {
-                min-height: 60vh;
-                padding: 60px 20px;
-            }
-
-            .error-code {
-                margin: 25px 0;
-            }
-
-            .error-info {
-                margin-left: 20px;
-                margin-right: 20px;
-            }
-
-            .error-actions {
-                flex-direction: column;
-            }
-
-            .error-button {
-                width: min(100%, 260px);
-                box-sizing: border-box;
-                text-align: center;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .error-button {
-                transition: none;
-            }
-
-            .error-button:hover {
-                transform: none;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
+    <!-- Accessibility -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Shared Header -->
     <div data-josjis-header></div>
 
-    <section class="error-hero">
+    <!-- Main Content -->
+    <main id="main-content" tabindex="-1">
 
-        <div class="error-content">
+        <section
+            class="error-hero"
+            aria-labelledby="error-title"
+        >
 
-            <div class="error-tag">
-                JOSJIS APP
+            <div class="error-content">
+
+                <p class="error-tag">
+                    JOSJIS APP
+                </p>
+
+                <h1 class="error-code">
+                    404
+                </h1>
+
+                <h2 id="error-title" class="error-title">
+                    Page Not Found
+                </h2>
+
+                <p class="error-message">
+                    Oops! The page you are looking for doesn't exist,
+                    may have been moved, or the link may be incorrect.
+                    You can return to JosJis App and continue exploring
+                    the available Web3 applications.
+                </p>
+
+                <nav
+                    class="error-actions"
+                    aria-label="Error page navigation"
+                >
+
+                    <a
+                        href="/"
+                        class="error-button error-button-primary"
+                    >
+                        Back to App Home
+                    </a>
+
+                    <a
+                        href="/dashboard.html"
+                        class="error-button error-button-secondary"
+                    >
+                        Open Dashboard
+                    </a>
+
+                </nav>
+
             </div>
 
-            <h1 class="error-code">
-                404
-            </h1>
+        </section>
 
-            <h2 class="error-title">
-                Page Not Found
+        <section
+            class="error-info"
+            aria-labelledby="error-info-title"
+        >
+
+            <h2 id="error-info-title">
+                Looking for something?
             </h2>
 
-            <p class="error-message">
-                Oops! The page you are looking for doesn't exist,
-                may have been moved, or the link may be incorrect.
-                You can return to JosJis App and continue exploring
-                the available Web3 applications.
-            </p>
-
-            <div class="error-actions">
-
-                <a
-                    href="/"
-                    class="error-button error-button-primary"
-                >
-                    Back to App Home
-                </a>
-
-                <a
-                    href="/dashboard.html"
-                    class="error-button error-button-secondary"
-                >
-                    Open Dashboard
-                </a>
-
-                <button
-                    type="button"
-                    id="backButton"
-                    class="error-button error-button-secondary"
-                >
-                    Go Back
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <main>
-
-        <section class="error-info">
-
-            <h2>Looking for something?</h2>
-
             <p>
-                Explore your wallet, view your digital assets,
-                access available applications, or manage your
-                account through the JosJis App dashboard.
+                Explore the JosJis ecosystem through the official
+                website or return to the application dashboard.
             </p>
+
+            <a
+                href="https://josjis.dev/"
+                class="error-website-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit Official JosJis Website
+            </a>
 
         </section>
 
     </main>
 
+    <!-- Shared Footer -->
     <div data-josjis-footer></div>
-
-    <script type="module">
-        const backButton = document.getElementById("backButton");
-
-        if (backButton) {
-            backButton.addEventListener("click", () => {
-                if (window.history.length > 1) {
-                    window.history.back();
-                    return;
-                }
-
-                window.location.assign("/");
-            });
-        }
-    </script>
 
 </body>
 </html>
