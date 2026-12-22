@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c0914">
+    <meta name="color-scheme" content="dark">
+
+    <title>My Assets | JosJis App</title>
+
+    <meta
+        name="description"
+        content="View your JJS, POL, and USDT0 wallet balances on Polygon through the JosJis application."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <link
+        rel="canonical"
+        href="https://app.josjis.dev/my-assets.html"
+    >
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JosJis App">
+    <meta property="og:title" content="My Assets | JosJis App">
+    <meta
+        property="og:description"
+        content="View your supported wallet assets on Polygon."
+    >
+    <meta
+        property="og:url"
+        content="https://app.josjis.dev/my-assets.html"
+    >
+    <meta
+        property="og:image"
+        content="https://josjis.dev/assets/images/josjis-logo-circle.png"
+    >
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="https://josjis.dev/assets/images/josjis-logo-circle.png"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="https://josjis.dev/assets/images/josjis-logo-circle.png"
+    >
+
+    <link rel="stylesheet" href="/assets/css/my-assets.css">
+
+    <script
+        type="module"
+        src="https://josjis.dev/assets/js/header.js"
+    ></script>
+
+    <script
+        type="module"
+        src="https://josjis.dev/assets/js/footer.js"
+    ></script>
+</head>
+
+<body>
+
+    <!-- Shared Header -->
+    <div data-josjis-header></div>
+
+    <!-- Page Hero -->
+    <section class="assets-hero">
+        <div class="assets-container">
+
+            <span class="assets-eyebrow">
+                JOSJIS WEB3 PLATFORM
+            </span>
+
+            <h1>
+                My <span>Assets</span>
+            </h1>
+
+            <p>
+                View your supported tokens and native asset
+                directly from your connected Polygon wallet.
+            </p>
+
+        </div>
+    </section>
+
+    <main id="main-content">
+
+        <div class="assets-container">
+
+            <!-- Wallet Connection -->
+            <section
+                class="assets-wallet-panel"
+                aria-labelledby="wallet-title"
+            >
+
+                <div class="assets-wallet-information">
+
+                    <span class="assets-section-label">
+                        WALLET
+                    </span>
+
+                    <h2 id="wallet-title">
+                        Connect Your Wallet
+                    </h2>
+
+                    <p id="wallet-description">
+                        Connect your wallet to view your assets.
+                    </p>
+
+                    <div
+                        id="wallet-address"
+                        class="assets-wallet-address"
+                    >
+                        Not connected
+                    </div>
+
+                </div>
+
+                <div class="assets-wallet-actions">
+
+                    <button
+                        type="button"
+                        id="connect-btn"
+                        class="assets-button assets-button-primary"
+                        disabled
+                    >
+                        Connect Wallet
+                    </button>
+
+                    <button
+                        type="button"
+                        id="disconnect-btn"
+                        class="assets-button assets-button-secondary"
+                        hidden
+                    >
+                        Disconnect
+                    </button>
+
+                </div>
+
+                <div
+                    id="wallet-status"
+                    class="assets-status"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
+                    Initializing wallet...
+                </div>
+
+            </section>
+
+            <!-- Network Information -->
+            <section
+                class="assets-network-panel"
+                aria-label="Network information"
+            >
+
+                <div class="assets-network-item">
+                    <span>Network</span>
+                    <strong id="network-name">
+                        Polygon
+                    </strong>
+                </div>
+
+                <div class="assets-network-item">
+                    <span>Chain ID</span>
+                    <strong id="network-chain-id">
+                        137
+                    </strong>
+                </div>
+
+                <div class="assets-network-item">
+                    <span>Native Currency</span>
+                    <strong id="network-currency">
+                        POL
+                    </strong>
+                </div>
+
+            </section>
+
+            <!-- Asset List -->
+            <section
+                class="assets-list-section"
+                aria-labelledby="assets-list-title"
+            >
+
+                <div class="assets-section-heading">
+
+                    <div>
+                        <span class="assets-section-label">
+                            YOUR WALLET
+                        </span>
+
+                        <h2 id="assets-list-title">
+                            Token Balances
+                        </h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refresh-assets-btn"
+                        class="assets-button assets-button-secondary"
+                        disabled
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="assets-list">
+
+                    <!-- JJS -->
+                    <article
+                        class="asset-card"
+                        id="asset-jjs"
+                    >
+
+                        <div class="asset-identity">
+
+                            <img
+                                src="https://josjis.dev/assets/images/josjis-logo-circle.png"
+                                alt="JosJis token logo"
+                                class="asset-logo"
+                                width="48"
+                                height="48"
+                            >
+
+                            <div class="asset-information">
+                                <h3>JosJis</h3>
+                                <span>JJS</span>
+                            </div>
+
+                        </div>
+
+                        <div class="asset-balance">
+                            <strong id="jjs-balance">--</strong>
+                            <span>JJS</span>
+                        </div>
+
+                        <div class="asset-contract">
+                            <span>Contract Address</span>
+
+                            <div class="asset-contract-value">
+                                <code id="jjs-contract">
+                                    Loading...
+                                </code>
+
+                                <button
+                                    type="button"
+                                    class="asset-copy-button"
+                                    data-copy-target="jjs-contract"
+                                    disabled
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <a
+                            id="jjs-explorer-link"
+                            class="asset-explorer-link"
+                            href="https://polygonscan.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View on PolygonScan
+                        </a>
+
+                    </article>
+
+                    <!-- POL -->
+                    <article
+                        class="asset-card"
+                        id="asset-pol"
+                    >
+
+                        <div class="asset-identity">
+
+                            <img
+                                src="https://josjis.dev/assets/images/pol-logo.png"
+                                alt="POL token logo"
+                                class="asset-logo"
+                                width="48"
+                                height="48"
+                            >
+
+                            <div class="asset-information">
+                                <h3>Polygon Ecosystem Token</h3>
+                                <span>POL</span>
+                            </div>
+
+                        </div>
+
+                        <div class="asset-balance">
+                            <strong id="pol-balance">--</strong>
+                            <span>POL</span>
+                        </div>
+
+                        <div class="asset-contract">
+                            <span>Asset Type</span>
+                            <div class="asset-contract-value">
+                                <code>Native Network Asset</code>
+                            </div>
+                        </div>
+
+                        <a
+                            id="pol-explorer-link"
+                            class="asset-explorer-link"
+                            href="https://polygonscan.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View on PolygonScan
+                        </a>
+
+                    </article>
+
+                    <!-- USDT0 -->
+                    <article
+                        class="asset-card"
+                        id="asset-usdt0"
+                    >
+
+                        <div class="asset-identity">
+
+                            <img
+                                src="https://josjis.dev/assets/images/usdt0-logo.png"
+                                alt="USDT0 token logo"
+                                class="asset-logo"
+                                width="48"
+                                height="48"
+                            >
+
+                            <div class="asset-information">
+                                <h3>Tether USD</h3>
+                                <span>USDT0</span>
+                            </div>
+
+                        </div>
+
+                        <div class="asset-balance">
+                            <strong id="usdt0-balance">--</strong>
+                            <span>USDT0</span>
+                        </div>
+
+                        <div class="asset-contract">
+                            <span>Contract Address</span>
+
+                            <div class="asset-contract-value">
+                                <code id="usdt0-contract">
+                                    Loading...
+                                </code>
+
+                                <button
+                                    type="button"
+                                    class="asset-copy-button"
+                                    data-copy-target="usdt0-contract"
+                                    disabled
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <a
+                            id="usdt0-explorer-link"
+                            class="asset-explorer-link"
+                            href="https://polygonscan.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            View on PolygonScan
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <p
+                    id="assets-status"
+                    class="assets-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Connect your wallet to load token balances.
+                </p>
+
+            </section>
+
+            <!-- Information -->
+            <section
+                class="assets-information-panel"
+                aria-labelledby="assets-information-title"
+            >
+
+                <h2 id="assets-information-title">
+                    About Your Assets
+                </h2>
+
+                <p>
+                    Token balances are retrieved from the Polygon
+                    blockchain using the JosJis Core infrastructure.
+                    This page only reads wallet information and does
+                    not transfer or approve tokens.
+                </p>
+
+                <p>
+                    Displayed balances represent token quantities.
+                    They are not fiat currency valuations.
+                </p>
+
+            </section>
+
+            <!-- Navigation -->
+            <nav
+                class="assets-navigation"
+                aria-label="Application navigation"
+            >
+
+                <a href="/dashboard.html">
+                    Back to Dashboard
+                </a>
+
+                <a href="/">
+                    JosJis App Home
+                </a>
+
+            </nav>
+
+        </div>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <div data-josjis-footer></div>
+
+    <!-- My Assets Application -->
+    <script
+        type="module"
+        src="/assets/js/pages/my-assets.js"
+    ></script>
+
+</body>
+</html>
