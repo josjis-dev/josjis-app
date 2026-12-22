@@ -11,7 +11,8 @@
 │   │   └── shared-layout.css
 │   └── js
 │       ├── pages
-│       │   └── dashboard.js
+│       │   ├── dashboard.js
+│       │   └── my-assets.js
 │       └── components.js
 ├── test
 │   └── app-test.html
