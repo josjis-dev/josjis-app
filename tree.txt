@@ -11,7 +11,6 @@
 │   └── js
 │       ├── pages
 │       │   └── dashboard.js
-│       ├── app.js
 │       └── components.js
 ├── 404.html
 ├── CNAME
