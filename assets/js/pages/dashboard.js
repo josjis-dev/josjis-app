@@ -40,16 +40,15 @@ import {
 
 import {
     Registry,
-    Token
+    Token,
+    AppKit
 } from "https://josjis.dev/assets/js/core/index.js";
-
-import {
-    modal
-} from "https://josjis.dev/web3/web3-config.js";
 
 import {
     showJJSAlert
 } from "../components.js";
+
+const modal = AppKit.modal;
 
 
 // ============================================================
