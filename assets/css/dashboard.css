@@ -1,195 +1,338 @@
 
-/* =====================================
-   JOSJIS APP DASHBOARD STYLES
-===================================== */
+/**
+ * ============================================================
+ * PROJECT: JOSJIS APP
+ * MODULE: DASHBOARD STYLES
+ * FILE: assets/css/dashboard.css
+ * ============================================================
+ *
+ * PURPOSE:
+ * Provides page-specific styling for the JosJis dashboard.
+ *
+ * COMPONENTS:
+ * - Dashboard hero
+ * - Wallet connection panel
+ * - Wallet overview cards
+ * - Network and balance information
+ * - Contract information
+ *
+ * DEPENDENCIES:
+ * - assets/css/shared-layout.css
+ *
+ * ============================================================
+ */
+
+
+/* ============================================================
+   1. DASHBOARD DESIGN VARIABLES
+   ============================================================ */
 
 :root {
-    --dashboard-purple: #9b5cff;
-    --dashboard-purple-dark: #6e35c5;
-    --dashboard-purple-light: #bd91ff;
+    --dashboard-primary: var(--josjis-primary, #8b5cf6);
+    --dashboard-primary-hover: var(--josjis-primary-hover, #a78bfa);
+    --dashboard-accent: var(--josjis-accent, #c084fc);
 
-    --dashboard-bg: #0c0914;
-    --dashboard-bg-secondary: #120d1d;
-    --dashboard-card: #171222;
-    --dashboard-card-hover: #211633;
+    --dashboard-background: var(--josjis-background, #0c0914);
+    --dashboard-surface: var(--josjis-surface, #151020);
+    --dashboard-surface-light: var(--josjis-surface-light, #1d172b);
 
-    --dashboard-text: #f5f0ff;
-    --dashboard-muted: #b8adc9;
-    --dashboard-border: #342747;
+    --dashboard-text: var(--josjis-text, #f5f3ff);
+    --dashboard-muted: var(--josjis-text-secondary, #a8a0b8);
+
+    --dashboard-border: var(--josjis-border, rgba(255, 255, 255, 0.09));
 
     --dashboard-success: #65d99a;
     --dashboard-danger: #ff7777;
+    --dashboard-warning: #f5c66a;
 
     --dashboard-radius: 15px;
     --dashboard-transition: 0.25s ease;
+
+    --dashboard-content-width: 1100px;
 }
 
-/* =====================================
-   DASHBOARD HERO
-===================================== */
+
+/* ============================================================
+   2. BASE STYLES
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--dashboard-background);
+    color: var(--dashboard-text);
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   3. ACCESSIBILITY
+   ============================================================ */
+
+.skip-link {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    background: var(--dashboard-primary);
+    color: #ffffff;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transform: translateY(-150%);
+    transition: transform var(--dashboard-transition);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+#main-content:focus {
+    outline: none;
+}
+
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.skip-link:focus-visible {
+    outline: 2px solid var(--dashboard-accent);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   4. DASHBOARD HERO
+   ============================================================ */
 
 .hero {
-    text-align: center;
+    width: 100%;
     padding: 75px 20px 55px;
+
+    text-align: center;
 
     background:
         radial-gradient(
-            circle at top,
+            circle at 50% 0%,
             #352052 0%,
-            var(--dashboard-bg) 65%
+            var(--dashboard-background) 68%
         );
 }
 
 .tag {
-    color: var(--dashboard-purple);
-    letter-spacing: 3px;
+    display: inline-block;
+
+    color: var(--dashboard-accent);
+
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 .hero h1 {
+    margin: 14px 0;
+
     color: var(--dashboard-text);
+
     font-size: clamp(36px, 7vw, 55px);
+    font-weight: 800;
     line-height: 1.2;
-    margin: 12px 0;
+    letter-spacing: -1px;
 }
 
 .hero h1 span {
-    color: var(--dashboard-purple);
+    color: var(--dashboard-primary-hover);
 }
 
 .hero p {
-    color: var(--dashboard-muted);
     max-width: 700px;
     margin: 15px auto 0;
+
+    color: var(--dashboard-muted);
+
     font-size: 15px;
+    line-height: 1.8;
 }
 
-/* =====================================
-   DASHBOARD MAIN CONTENT
-===================================== */
 
-main {
+/* ============================================================
+   5. DASHBOARD MAIN CONTENT
+   ============================================================ */
+
+#main-content {
     width: 100%;
-    max-width: 1100px;
+    max-width: var(--dashboard-content-width);
+
     margin: 0 auto;
     padding: 40px 20px 75px;
 }
 
-main section {
+#main-content section {
     scroll-margin-top: 100px;
 }
 
-.info-section {
-    margin-top: 35px;
-}
 
-.info-section h2 {
-    color: var(--dashboard-purple);
-    font-size: 22px;
-}
-
-.info-section p {
-    color: var(--dashboard-muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* =====================================
-   WALLET PANEL
-===================================== */
+/* ============================================================
+   6. WALLET CONNECTION PANEL
+   ============================================================ */
 
 .wallet-panel {
-    background: linear-gradient(
-        135deg,
-        #211633,
-        var(--dashboard-card)
-    );
+    width: 100%;
+
+    margin-bottom: 25px;
+    padding: 30px 25px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--dashboard-surface-light),
+            var(--dashboard-surface)
+        );
 
     border: 1px solid var(--dashboard-border);
     border-radius: 18px;
 
-    padding: 28px;
-    margin-bottom: 25px;
-
-    text-align: center;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
 }
 
 .wallet-icon {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 15px;
-
-    border-radius: 18px;
-    background: #302044;
-
     display: flex;
     align-items: center;
     justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 16px;
+
+    background: rgba(139, 92, 246, 0.15);
+
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 18px;
 
     font-size: 30px;
 }
 
 .wallet-panel h2 {
+    margin: 5px 0 8px;
+
     color: var(--dashboard-text);
-    margin: 5px 0;
+
     font-size: 23px;
+    font-weight: 700;
 }
 
 .wallet-panel p {
+    max-width: 600px;
+
+    margin: 5px auto 22px;
+
     color: var(--dashboard-muted);
-    margin: 5px 0 20px;
+
     font-size: 14px;
+    line-height: 1.7;
 }
 
-/* =====================================
-   DASHBOARD BUTTONS
-===================================== */
 
-.primary-btn {
-    background: linear-gradient(
-        135deg,
-        var(--dashboard-purple),
-        var(--dashboard-purple-dark)
-    );
+/* ============================================================
+   7. DASHBOARD BUTTONS
+   ============================================================ */
 
-    color: #ffffff;
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    border: none;
-    padding: 13px 25px;
+    min-height: 44px;
+    padding: 12px 22px;
+
     border-radius: 10px;
 
     font-family: inherit;
-    font-weight: bold;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 700;
 
     cursor: pointer;
-    transition: var(--dashboard-transition);
+
+    transition:
+        background var(--dashboard-transition),
+        color var(--dashboard-transition),
+        border-color var(--dashboard-transition),
+        transform var(--dashboard-transition),
+        opacity var(--dashboard-transition);
+}
+
+.primary-btn {
+    background:
+        linear-gradient(
+            135deg,
+            var(--dashboard-primary),
+            #6e35c5
+        );
+
+    color: #ffffff;
+    border: 1px solid transparent;
 }
 
 .primary-btn:hover:not(:disabled) {
-    opacity: 0.9;
+    background:
+        linear-gradient(
+            135deg,
+            var(--dashboard-primary-hover),
+            var(--dashboard-primary)
+        );
+
     transform: translateY(-2px);
 }
 
 .secondary-btn {
     background: transparent;
+
     color: var(--dashboard-muted);
 
     border: 1px solid var(--dashboard-border);
-    padding: 10px 18px;
-    border-radius: 9px;
-
-    font-family: inherit;
-    font-size: 14px;
-
-    cursor: pointer;
-    transition: var(--dashboard-transition);
 }
 
 .secondary-btn:hover:not(:disabled) {
-    color: var(--dashboard-purple);
-    border-color: var(--dashboard-purple);
+    color: var(--dashboard-primary-hover);
+    border-color: var(--dashboard-primary);
+    background: rgba(139, 92, 246, 0.07);
 }
 
 .primary-btn:disabled,
@@ -199,16 +342,20 @@ main section {
     transform: none;
 }
 
-/* =====================================
-   WALLET STATUS
-===================================== */
+
+/* ============================================================
+   8. WALLET STATUS
+   ============================================================ */
 
 .status {
     display: block;
-    margin-top: 15px;
+
+    margin-top: 18px;
 
     color: var(--dashboard-muted);
+
     font-size: 13px;
+    line-height: 1.7;
 
     overflow-wrap: anywhere;
 }
@@ -221,103 +368,276 @@ main section {
     color: var(--dashboard-danger);
 }
 
-/* =====================================
-   DASHBOARD GRID
-===================================== */
+
+/* ============================================================
+   9. DASHBOARD GRID
+   ============================================================ */
 
 .dashboard-grid {
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 18px;
+
+    width: 100%;
 }
 
-/* =====================================
-   DASHBOARD CARDS
-===================================== */
+
+/* ============================================================
+   10. DASHBOARD CARDS
+   ============================================================ */
 
 .dashboard-grid .card {
     min-width: 0;
+    padding: 24px;
 
-    background: var(--dashboard-card);
+    background: var(--dashboard-surface);
+
     border: 1px solid var(--dashboard-border);
     border-radius: var(--dashboard-radius);
 
-    padding: 22px;
-
-    transition: var(--dashboard-transition);
+    transition:
+        border-color var(--dashboard-transition),
+        background var(--dashboard-transition),
+        transform var(--dashboard-transition);
 }
 
 .dashboard-grid .card:hover {
-    border-color: var(--dashboard-purple-dark);
+    background: var(--dashboard-surface-light);
+    border-color: rgba(139, 92, 246, 0.45);
+
     transform: translateY(-3px);
 }
 
 .dashboard-grid .card h3 {
+    margin: 0 0 13px;
+
     color: var(--dashboard-muted);
-    font-size: 15px;
-    margin: 0 0 10px;
+
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* =====================================
-   BALANCE AND VALUES
-===================================== */
+
+/* ============================================================
+   11. BALANCE AND VALUES
+   ============================================================ */
 
 .value {
     color: var(--dashboard-text);
+
     font-size: 25px;
-    font-weight: bold;
+    font-weight: 800;
+    line-height: 1.4;
+
     overflow-wrap: anywhere;
 }
 
 .value.purple {
-    color: var(--dashboard-purple);
+    color: var(--dashboard-primary-hover);
 }
 
 .value.address {
+    color: var(--dashboard-primary-hover);
+
     font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
     word-break: break-all;
 }
 
 .sub {
-    color: var(--dashboard-muted);
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-/* =====================================
-   CONTRACT ADDRESS
-===================================== */
-
-.contract {
-    background: #100d19;
-    border: 1px solid var(--dashboard-border);
-    border-radius: 10px;
-
-    padding: 14px;
+    margin-top: 7px;
 
     color: var(--dashboard-muted);
-    font-size: 12px;
 
-    overflow-wrap: anywhere;
-    word-break: break-all;
+    font-size: 12px;
     line-height: 1.7;
 }
 
+
+/* ============================================================
+   12. DASHBOARD INFORMATION
+   ============================================================ */
+
+.info-section {
+    margin-top: 38px;
+    padding: 24px;
+
+    background: var(--dashboard-surface);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius);
+}
+
+.info-section h2 {
+    margin: 0 0 13px;
+
+    color: var(--dashboard-primary-hover);
+
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.info-section p {
+    margin: 0;
+
+    color: var(--dashboard-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   13. CONTRACT INFORMATION
+   ============================================================ */
+
+.contract {
+    width: 100%;
+
+    padding: 15px;
+
+    background: var(--dashboard-background);
+
+    border: 1px solid var(--dashboard-border);
+    border-radius: 10px;
+
+    color: var(--dashboard-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
 #copyBtn {
-    margin-top: 14px;
+    margin-top: 15px;
 }
 
-/* =====================================
-   ACCESSIBILITY
-===================================== */
 
-.primary-btn:focus-visible,
-.secondary-btn:focus-visible {
-    outline: 2px solid var(--dashboard-purple-light);
-    outline-offset: 3px;
+/* ============================================================
+   14. TABLET RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 60px 18px 42px;
+    }
+
+    #main-content {
+        padding: 30px 16px 60px;
+    }
+
+    .wallet-panel {
+        padding: 25px 18px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .dashboard-grid .card {
+        padding: 21px;
+    }
+
+    .value {
+        font-size: 23px;
+    }
+
+    .info-section {
+        padding: 21px;
+    }
+
 }
+
+
+/* ============================================================
+   15. SMALL MOBILE RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+    .hero {
+        padding: 48px 15px 35px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    #main-content {
+        padding: 25px 13px 45px;
+    }
+
+    .wallet-panel {
+        padding: 22px 14px;
+    }
+
+    .wallet-panel h2 {
+        font-size: 21px;
+    }
+
+    .wallet-panel p {
+        font-size: 13px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+    }
+
+    .dashboard-grid .card {
+        padding: 18px;
+    }
+
+    .value {
+        font-size: 21px;
+    }
+
+    .value.address {
+        font-size: 12px;
+    }
+
+    .info-section {
+        padding: 18px;
+    }
+
+    .info-section h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* ============================================================
+   16. REDUCED MOTION
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .skip-link,
     .primary-btn,
     .secondary-btn,
     .dashboard-grid .card {
@@ -328,55 +648,10 @@ main section {
     .dashboard-grid .card:hover {
         transform: none;
     }
+
 }
 
-/* =====================================
-   RESPONSIVE TABLET
-===================================== */
 
-@media (max-width: 700px) {
-
-    .hero {
-        padding: 60px 18px 40px;
-    }
-
-    main {
-        padding: 30px 15px 60px;
-    }
-
-    .wallet-panel {
-        padding: 23px 15px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .value {
-        font-size: 22px;
-    }
-}
-
-/* =====================================
-   RESPONSIVE SMALL MOBILE
-===================================== */
-
-@media (max-width: 380px) {
-
-    .hero h1 {
-        font-size: 34px;
-    }
-
-    .tag {
-        font-size: 11px;
-        letter-spacing: 2px;
-    }
-
-    .wallet-panel h2 {
-        font-size: 21px;
-    }
-
-    .dashboard-grid .card {
-        padding: 18px;
-    }
-}
+/* ============================================================
+   END OF DASHBOARD STYLES
+   ============================================================ */
