@@ -18,5 +18,6 @@
 ├── CNAME
 ├── dashboard.html
 ├── index.html
+├── my-assets.html
 ├── README.md
 └── tree.txt
