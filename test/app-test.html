@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>JosJis App Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            min-height: 100vh;
+            background: #10101a;
+            color: #f5f5fa;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            width: 100%;
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #1b1b2a;
+            border: 1px solid #343449;
+            border-radius: 16px;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        p {
+            color: #b8b8ca;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 14px;
+            border: 0;
+            border-radius: 9px;
+            background: #7655e8;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #343449;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        h2 {
+            margin-top: 28px;
+            font-size: 17px;
+        }
+
+        pre {
+            min-height: 180px;
+            padding: 16px;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            background: #10101a;
+            border: 1px solid #343449;
+            border-radius: 9px;
+            color: #d6d6e5;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            main {
+                margin: 16px auto;
+                padding: 18px;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>JosJis App Test</h1>
+
+        <p>
+            Diagnostic page for testing the central JosJis
+            configuration, Core modules, and wallet connection.
+        </p>
+
+        <div class="actions">
+            <button id="connectButton" disabled>
+                Connect Wallet
+            </button>
+
+            <button id="disconnectButton" class="secondary" disabled>
+                Disconnect Wallet
+            </button>
+        </div>
+
+        <h2>Test Output</h2>
+
+        <pre id="testOutput">Starting application test...</pre>
+    </main>
+
+    <script type="module">
+        const output = document.getElementById("testOutput");
+        const connectButton = document.getElementById("connectButton");
+        const disconnectButton = document.getElementById("disconnectButton");
+
+        let modal = null;
+        let initialized = false;
+        let subscriptions = [];
+
+        function log(message, data = null) {
+            const timestamp = new Date().toLocaleTimeString();
+
+            output.textContent += `\n[${timestamp}] ${message}`;
+
+            if (data !== null) {
+                output.textContent +=
+                    `\n${JSON.stringify(data, null, 2)}`;
+            }
+
+            console.log("[JosJis App Test]", message, data ?? "");
+        }
+
+        function logError(message, error) {
+            log(`ERROR: ${message}`, {
+                name: error?.name ?? "Error",
+                message: error?.message ?? String(error),
+                stack: error?.stack ?? null
+            });
+        }
+
+        function getAddress() {
+            try {
+                return modal?.getAddress() || null;
+            } catch (error) {
+                logError("Unable to read wallet address.", error);
+                return null;
+            }
+        }
+
+        function updateButtons() {
+            const address = getAddress();
+
+            connectButton.disabled = !initialized || Boolean(address);
+            disconnectButton.disabled = !initialized || !address;
+        }
+
+        function checkWallet() {
+            if (!modal) {
+                return;
+            }
+
+            try {
+                const address = getAddress();
+                const chainId = modal.getChainId();
+
+                if (address) {
+                    log("Wallet connected.", {
+                        address,
+                        chainId
+                    });
+
+                    if (Number(chainId) === 137) {
+                        log("Polygon network detected.");
+                    } else {
+                        log("Wallet is not connected to Polygon.", {
+                            expectedChainId: 137,
+                            actualChainId: chainId
+                        });
+                    }
+                } else {
+                    log("Wallet is currently disconnected.");
+                }
+            } catch (error) {
+                logError("Wallet status check failed.", error);
+            }
+
+            updateButtons();
+        }
+
+        function registerSubscriptions() {
+            const handlers = [
+                {
+                    name: "subscribeState",
+                    callback: () => {
+                        log("AppKit state changed.");
+                        checkWallet();
+                    }
+                },
+                {
+                    name: "subscribeAccount",
+                    callback: (account) => {
+                        log("Account event received.", account);
+                        checkWallet();
+                    }
+                },
+                {
+                    name: "subscribeNetwork",
+                    callback: (network) => {
+                        log("Network event received.", network);
+                        checkWallet();
+                    }
+                }
+            ];
+
+            for (const handler of handlers) {
+                if (typeof modal[handler.name] !== "function") {
+                    log(`Subscription unavailable: ${handler.name}`);
+                    continue;
+                }
+
+                try {
+                    const unsubscribe = modal[handler.name](
+                        handler.callback
+                    );
+
+                    if (typeof unsubscribe === "function") {
+                        subscriptions.push(unsubscribe);
+                    }
+
+                    log(`Subscription registered: ${handler.name}`);
+                } catch (error) {
+                    logError(
+                        `Subscription failed: ${handler.name}`,
+                        error
+                    );
+                }
+            }
+        }
+
+        async function initializeTest() {
+            try {
+                log("Application URL:", window.location.origin);
+
+                log("Loading central configuration...");
+
+                const configModule = await import(
+                    "https://josjis.dev/config/config-loader.js"
+                );
+
+                await configModule.configReady;
+
+                const config = configModule.getConfig();
+
+                if (!config) {
+                    throw new Error(
+                        "Central configuration is unavailable."
+                    );
+                }
+
+                log("Central configuration loaded.", {
+                    chainId: config.network?.chainId,
+                    rpcNetwork: config.network?.rpcNetwork,
+                    metadataUrl: config.appKit?.metadata?.url
+                });
+
+                if (Number(config.network?.chainId) !== 137) {
+                    throw new Error(
+                        "Central configuration does not specify Polygon chain ID 137."
+                    );
+                }
+
+                log("Loading central JosJis Core...");
+
+                const core = await import(
+                    "https://josjis.dev/assets/js/core/index.js"
+                );
+
+                if (!core.AppKit?.modal) {
+                    throw new Error(
+                        "AppKit modal is unavailable in central Core."
+                    );
+                }
+
+                modal = core.AppKit.modal;
+
+                const requiredMethods = [
+                    "open",
+                    "getAddress",
+                    "getChainId"
+                ];
+
+                for (const method of requiredMethods) {
+                    if (typeof modal[method] !== "function") {
+                        throw new Error(
+                            `Required AppKit method is unavailable: ${method}`
+                        );
+                    }
+
+                    log(`AppKit method available: ${method}`);
+                }
+
+                if (typeof modal.getState === "function") {
+                    log("AppKit state API available.");
+                } else {
+                    log("AppKit state API unavailable.");
+                }
+
+                registerSubscriptions();
+
+                initialized = true;
+                updateButtons();
+
+                log("AppKit initialization successful.");
+
+                checkWallet();
+
+            } catch (error) {
+                initialized = false;
+                updateButtons();
+
+                logError("Application initialization failed.", error);
+            }
+        }
+
+        connectButton.addEventListener("click", async () => {
+            if (!initialized || !modal) {
+                return;
+            }
+
+            connectButton.disabled = true;
+
+            try {
+                log("Opening wallet connection...");
+
+                await modal.open({
+                    view: "Connect"
+                });
+
+                log("Wallet connection interface opened.");
+
+                checkWallet();
+
+            } catch (error) {
+                logError("Unable to open wallet connection.", error);
+            } finally {
+                updateButtons();
+            }
+        });
+
+        disconnectButton.addEventListener("click", async () => {
+            if (!initialized || !modal) {
+                return;
+            }
+
+            disconnectButton.disabled = true;
+
+            try {
+                if (typeof modal.disconnect !== "function") {
+                    throw new Error(
+                        "AppKit disconnect method is unavailable."
+                    );
+                }
+
+                log("Disconnecting wallet...");
+
+                await modal.disconnect();
+
+                log("Disconnect request completed.");
+
+                checkWallet();
+
+            } catch (error) {
+                logError("Wallet disconnection failed.", error);
+            } finally {
+                updateButtons();
+            }
+        });
+
+        window.addEventListener("beforeunload", () => {
+            for (const unsubscribe of subscriptions) {
+                try {
+                    unsubscribe();
+                } catch {
+                    // Ignore cleanup errors.
+                }
+            }
+        });
+
+        initializeTest();
+    </script>
+</body>
+</html>
