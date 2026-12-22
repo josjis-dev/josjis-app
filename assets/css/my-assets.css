@@ -1,22 +1,16 @@
-
 :root {
     --assets-primary: var(--josjis-primary, #8b5cf6);
     --assets-primary-hover: var(--josjis-primary-hover, #a78bfa);
     --assets-accent: var(--josjis-accent, #c084fc);
-
     --assets-background: var(--josjis-background, #0c0914);
     --assets-surface: var(--josjis-surface, #151020);
     --assets-surface-light: var(--josjis-surface-light, #1d172b);
-
     --assets-text: var(--josjis-text, #f5f3ff);
     --assets-muted: var(--josjis-text-secondary, #a8a0b8);
-
     --assets-border: var(--josjis-border, rgba(255, 255, 255, 0.09));
-
     --assets-success: #65d99a;
     --assets-danger: #ff7777;
     --assets-warning: #f5c66a;
-
     --assets-radius: 16px;
     --assets-transition: 0.25s ease;
     --assets-content-width: 1100px;
@@ -39,13 +33,7 @@ body {
     margin: 0;
     background: var(--assets-background);
     color: var(--assets-text);
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 button,
@@ -96,12 +84,7 @@ a:focus-visible {
     width: 100%;
     padding: 75px 0 55px;
     text-align: center;
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            #352052 0%,
-            var(--assets-background) 70%
-        );
+    background: radial-gradient(circle at 50% 0%, #352052 0%, var(--assets-background) 70%);
 }
 
 .assets-eyebrow {
@@ -153,18 +136,10 @@ a:focus-visible {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 22px;
-
     width: 100%;
     margin-bottom: 20px;
     padding: 28px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--assets-surface-light),
-            var(--assets-surface)
-        );
-
+    background: linear-gradient(135deg, var(--assets-surface-light), var(--assets-surface));
     border: 1px solid var(--assets-border);
     border-radius: 18px;
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
@@ -221,47 +196,28 @@ a:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 44px;
     padding: 11px 20px;
-
     border: 1px solid transparent;
     border-radius: 10px;
-
     font-size: 13px;
     font-weight: 700;
-
-    transition:
-        background var(--assets-transition),
-        color var(--assets-transition),
-        border-color var(--assets-transition),
-        transform var(--assets-transition),
-        opacity var(--assets-transition);
+    transition: background var(--assets-transition), color var(--assets-transition), border-color var(--assets-transition), transform var(--assets-transition), opacity var(--assets-transition);
 }
 
-/* Preserve the hidden state when button display is customized. */
+/* Fix hidden wallet buttons */
 
 .assets-button[hidden] {
     display: none !important;
 }
 
 .assets-button-primary {
-    background:
-        linear-gradient(
-            135deg,
-            var(--assets-primary),
-            #6e35c5
-        );
+    background: linear-gradient(135deg, var(--assets-primary), #6e35c5);
     color: #ffffff;
 }
 
 .assets-button-primary:hover:not(:disabled) {
-    background:
-        linear-gradient(
-            135deg,
-            var(--assets-primary-hover),
-            var(--assets-primary)
-        );
+    background: linear-gradient(135deg, var(--assets-primary-hover), var(--assets-primary));
     transform: translateY(-2px);
 }
 
@@ -287,11 +243,9 @@ a:focus-visible {
     width: 100%;
     min-height: 20px;
     margin-top: 12px;
-
     color: var(--assets-muted);
     font-size: 13px;
     line-height: 1.7;
-
     overflow-wrap: anywhere;
 }
 
@@ -313,11 +267,9 @@ a:focus-visible {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
-
     width: 100%;
     margin-bottom: 40px;
     padding: 22px;
-
     background: var(--assets-surface);
     border: 1px solid var(--assets-border);
     border-radius: var(--assets-radius);
@@ -378,18 +330,12 @@ a:focus-visible {
 .asset-card {
     display: flex;
     flex-direction: column;
-
     min-width: 0;
     padding: 24px;
-
     background: var(--assets-surface);
     border: 1px solid var(--assets-border);
     border-radius: var(--assets-radius);
-
-    transition:
-        background var(--assets-transition),
-        border-color var(--assets-transition),
-        transform var(--assets-transition);
+    transition: background var(--assets-transition), border-color var(--assets-transition), transform var(--assets-transition);
 }
 
 .asset-card:hover {
@@ -419,7 +365,6 @@ a:focus-visible {
     width: 40px;
     height: 40px;
     object-fit: contain;
-
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--assets-border);
     border-radius: 50%;
@@ -430,15 +375,12 @@ a:focus-visible {
     right: -3px;
     bottom: -3px;
     z-index: 1;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 16px;
     height: 16px;
     overflow: hidden;
-
     background: #ffffff;
     border: 1.5px solid var(--assets-surface);
     border-radius: 50%;
@@ -502,7 +444,6 @@ a:focus-visible {
     width: 100%;
     margin-top: auto;
     padding: 14px;
-
     background: var(--assets-background);
     border: 1px solid var(--assets-border);
     border-radius: 10px;
@@ -537,19 +478,13 @@ a:focus-visible {
 .asset-copy-button {
     flex: 0 0 auto;
     padding: 6px 10px;
-
     background: rgba(139, 92, 246, 0.12);
     color: var(--assets-primary-hover);
-
     border: 1px solid rgba(139, 92, 246, 0.25);
     border-radius: 7px;
-
     font-size: 11px;
     font-weight: 700;
-
-    transition:
-        background var(--assets-transition),
-        border-color var(--assets-transition);
+    transition: background var(--assets-transition), border-color var(--assets-transition);
 }
 
 .asset-copy-button:hover:not(:disabled) {
@@ -568,13 +503,10 @@ a:focus-visible {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-
     margin-top: 17px;
-
     color: var(--assets-primary-hover);
     font-size: 12px;
     font-weight: 700;
-
     transition: color var(--assets-transition);
 }
 
@@ -589,7 +521,6 @@ a:focus-visible {
 .assets-information-panel {
     margin-top: 38px;
     padding: 25px;
-
     background: var(--assets-surface);
     border: 1px solid var(--assets-border);
     border-radius: var(--assets-radius);
@@ -617,10 +548,8 @@ a:focus-visible {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 15px;
-
     margin-top: 30px;
     padding-top: 22px;
-
     border-top: 1px solid var(--assets-border);
 }
 
