@@ -58,52 +58,29 @@
         href="https://josjis.dev/assets/images/josjis-logo-circle.png"
     >
 
-    <link
-        rel="stylesheet"
-        href="/assets/css/shared-layout.css"
-    >
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
 
-    <link
-        rel="stylesheet"
-        href="/assets/css/dashboard.css"
-    >
-
+    <!-- Central Shared Header -->
     <script
         type="module"
-        src="/assets/js/header.js"
+        src="https://josjis.dev/assets/js/header.js"
     ></script>
 
+    <!-- Central Shared Footer -->
     <script
         type="module"
-        src="/assets/js/footer.js"
-    ></script>
-
-    <script
-        type="module"
-        src="/assets/js/components.js"
+        src="https://josjis.dev/assets/js/footer.js"
     ></script>
 
 </head>
 
 <body>
 
-    <!-- Accessibility -->
-
-    <a
-        class="skip-link"
-        href="#main-content"
-    >
-        Skip to main content
-    </a>
-
-
     <!-- Shared Header -->
-
     <div data-josjis-header></div>
 
 
     <!-- Dashboard Hero -->
-
     <section
         class="hero"
         aria-labelledby="dashboard-title"
@@ -126,11 +103,9 @@
 
 
     <!-- Dashboard Main Content -->
-
-    <main id="main-content" tabindex="-1">
+    <main id="main-content">
 
         <!-- Wallet Connection -->
-
         <section
             class="wallet-panel"
             aria-labelledby="walletTitle"
@@ -183,7 +158,6 @@
 
 
         <!-- Wallet Overview -->
-
         <section
             class="dashboard-grid"
             aria-label="Wallet overview"
@@ -268,7 +242,6 @@
 
 
         <!-- Dashboard Information -->
-
         <section
             class="info-section"
             aria-labelledby="dashboard-information-title"
@@ -288,7 +261,6 @@
 
 
         <!-- Official Contract Information -->
-
         <section
             class="info-section"
             aria-labelledby="contract-information-title"
@@ -321,12 +293,10 @@
 
 
     <!-- Shared Footer -->
-
     <div data-josjis-footer></div>
 
 
     <!-- Dashboard Application -->
-
     <script
         type="module"
         src="/assets/js/pages/dashboard.js"
