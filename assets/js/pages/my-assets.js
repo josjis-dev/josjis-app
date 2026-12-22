@@ -79,6 +79,12 @@ const state = {
     activeAddress: null,
     expectedChainId: null,
 
+    session: {
+        address: null,
+        chainId: null,
+        connected: false
+    },
+
     refreshing: false,
     refreshQueued: false,
     requestId: 0,
@@ -265,6 +271,7 @@ function validateConfiguration() {
     }
 
     elements.networkName.textContent = network.name;
+
     elements.networkChainId.textContent =
         String(state.expectedChainId);
 
@@ -299,7 +306,6 @@ function validateConfiguration() {
 
 function validateCoreModules() {
     const walletMethods = [
-        "getSessionSnapshot",
         "subscribeSession",
         "openConnectModal",
         "disconnectWallet"
@@ -339,6 +345,12 @@ function showDisconnected() {
     state.activeAddress = null;
     state.refreshQueued = false;
 
+    state.session = {
+        address: null,
+        chainId: state.session.chainId,
+        connected: false
+    };
+
     elements.walletTitle.textContent =
         "Connect Your Wallet";
 
@@ -355,6 +367,7 @@ function showDisconnected() {
     elements.refreshButton.disabled = true;
 
     setWalletStatus("Disconnected");
+
     setAssetsStatus(
         "Connect your wallet to load token balances."
     );
@@ -424,27 +437,9 @@ function showWrongNetwork(address) {
 // ============================================================
 
 function getCurrentSession() {
-    try {
-        const snapshot = Wallet.getSessionSnapshot();
-
-        return {
-            address: snapshot?.address || null,
-            chainId: normalizeChainId(snapshot?.chainId),
-            connected: snapshot?.connected === true
-        };
-
-    } catch (error) {
-        console.error(
-            "[JosJis My Assets] Wallet session error:",
-            error
-        );
-
-        return {
-            address: null,
-            chainId: null,
-            connected: false
-        };
-    }
+    return {
+        ...state.session
+    };
 }
 
 
@@ -453,7 +448,7 @@ function isCurrentRequest(address, requestId) {
         return false;
     }
 
-    const session = getCurrentSession();
+    const session = state.session;
 
     return (
         session.connected &&
@@ -592,13 +587,14 @@ async function refreshAssets() {
 
     } finally {
         state.refreshing = false;
+
         elements.refreshButton.disabled =
             !state.activeAddress;
 
         if (state.refreshQueued) {
             state.refreshQueued = false;
 
-            if (getCurrentSession().connected) {
+            if (state.session.connected) {
                 refreshAssets();
             }
         }
@@ -611,28 +607,45 @@ async function refreshAssets() {
 // ============================================================
 
 function handleWalletSession(snapshot) {
-    if (!snapshot?.connected || !isValidAddress(snapshot.address)) {
+    const address = isValidAddress(snapshot?.address)
+        ? snapshot.address
+        : null;
+
+    const chainId = normalizeChainId(snapshot?.chainId);
+
+    const connected =
+        snapshot?.connected === true &&
+        address !== null;
+
+    state.session = {
+        address: connected ? address : null,
+        chainId,
+        connected
+    };
+
+    if (!connected) {
         showDisconnected();
         return;
     }
 
-    const chainId = normalizeChainId(snapshot.chainId);
-
     if (chainId !== state.expectedChainId) {
-        showWrongNetwork(snapshot.address);
+        showWrongNetwork(address);
         return;
     }
 
     const addressChanged =
         !state.activeAddress ||
         state.activeAddress.toLowerCase() !==
-        snapshot.address.toLowerCase();
+        address.toLowerCase();
 
-    showConnected(snapshot.address);
+    showConnected(address);
 
     if (addressChanged) {
         clearBalances();
-        setAssetsStatus("Loading asset balances...");
+
+        setAssetsStatus(
+            "Loading asset balances..."
+        );
     }
 
     if (addressChanged || !state.refreshing) {
@@ -653,14 +666,7 @@ async function handleConnect() {
     try {
         await Wallet.openConnectModal();
 
-        const session = getCurrentSession();
-
-        if (
-            session.connected &&
-            isValidAddress(session.address)
-        ) {
-            handleWalletSession(session);
-        } else {
+        if (!state.session.connected) {
             setWalletStatus(
                 "Select a wallet to continue."
             );
@@ -694,6 +700,13 @@ async function handleDisconnect() {
 
     try {
         await Wallet.disconnectWallet();
+
+        state.session = {
+            address: null,
+            chainId: state.session.chainId,
+            connected: false
+        };
+
         showDisconnected();
 
     } catch (error) {
@@ -732,6 +745,7 @@ async function handleCopy(button) {
             "Contract address is unavailable.",
             "error"
         );
+
         return;
     }
 
@@ -831,7 +845,10 @@ async function initializeMyAssets() {
 
     try {
         setWalletStatus("Initializing wallet...");
-        setAssetsStatus("Loading central configuration...");
+
+        setAssetsStatus(
+            "Loading central configuration..."
+        );
 
         await configReady;
 
@@ -850,17 +867,6 @@ async function initializeMyAssets() {
         );
 
         state.initialized = true;
-
-        const session = getCurrentSession();
-
-        if (
-            session.connected &&
-            isValidAddress(session.address)
-        ) {
-            handleWalletSession(session);
-        } else {
-            showDisconnected();
-        }
 
     } catch (error) {
         console.error(
