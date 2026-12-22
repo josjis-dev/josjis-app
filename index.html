@@ -8,31 +8,31 @@
     <meta name="theme-color" content="#0c0914">
     <meta name="color-scheme" content="dark">
 
-    <title>josjis App | Web3 Dashboard</title>
+    <title>JosJis App | Web3 Dashboard</title>
 
     <meta
         name="description"
-        content="Access the official josjis Web3 application. Manage wallet assets, explore your dashboard, and access ecosystem services."
+        content="Access the official JosJis Web3 application. Manage your wallet, view your JJS balance, and explore ecosystem services."
     >
 
     <meta name="robots" content="index, follow">
-    <meta name="author" content="josjis">
+    <meta name="author" content="JosJis">
 
     <link rel="canonical" href="https://app.josjis.dev/">
 
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="josjis">
-    <meta property="og:title" content="josjis App | Web3 Dashboard">
+    <meta property="og:site_name" content="JosJis">
+    <meta property="og:title" content="JosJis App | Web3 Dashboard">
     <meta
         property="og:description"
-        content="Access your josjis dashboard, wallet assets, and Web3 applications."
+        content="Access your JosJis dashboard, wallet information, and Web3 ecosystem services."
     >
     <meta property="og:url" content="https://app.josjis.dev/">
     <meta
         property="og:image"
         content="https://josjis.dev/assets/images/josjis-logo-circle.png"
     >
-    <meta property="og:image:alt" content="josjis Official Logo">
+    <meta property="og:image:alt" content="JosJis Official Logo">
 
     <link
         rel="icon"
@@ -53,29 +53,33 @@
         rel="stylesheet"
     >
 
-    <link
-        id="josjis-app-layout-style"
-        rel="stylesheet"
-        href="/assets/css/shared-layout.css"
-    >
+    <!-- Application Styles -->
+    <link rel="stylesheet" href="/assets/css/app.css">
 
-    <link
-        rel="stylesheet"
-        href="/assets/css/app.css"
-    >
+    <!-- Centralized JosJis Layout -->
+    <script
+        type="module"
+        src="https://josjis.dev/assets/js/header.js"
+    ></script>
+
+    <script
+        type="module"
+        src="https://josjis.dev/assets/js/footer.js"
+    ></script>
+
 </head>
 
 <body>
 
-    <a class="skip-link" href="#main-content">
-        Skip to main content
-    </a>
-
+    <!-- Shared Header -->
     <div data-josjis-header></div>
 
+    <!-- Main Content -->
     <main id="main-content">
 
+        <!-- Application Hero -->
         <section class="app-hero">
+
             <div class="app-container">
 
                 <div class="app-hero-content">
@@ -86,12 +90,12 @@
 
                     <h1>
                         Welcome to
-                        <span>josjis App</span>
+                        <span>JosJis App</span>
                     </h1>
 
                     <p class="app-hero-description">
-                        Your gateway to the josjis ecosystem.
-                        Access your dashboard, manage your wallet assets,
+                        Your gateway to the JosJis ecosystem.
+                        Access your dashboard, view your wallet assets,
                         and explore available Web3 applications
                         in one place.
                     </p>
@@ -106,10 +110,10 @@
                         </a>
 
                         <a
-                            href="/member/"
+                            href="#app-services"
                             class="app-button app-button-secondary"
                         >
-                            Member Area
+                            Explore Services
                         </a>
 
                     </div>
@@ -117,12 +121,16 @@
                 </div>
 
             </div>
+
         </section>
 
+        <!-- Application Services -->
         <section
             class="app-section"
+            id="app-services"
             aria-labelledby="app-features-title"
         >
+
             <div class="app-container">
 
                 <div class="app-section-heading">
@@ -132,29 +140,34 @@
                     </span>
 
                     <h2 id="app-features-title">
-                        Explore josjis Tools
+                        Explore JosJis Services
                     </h2>
 
                     <p>
                         Access available tools and services
-                        within the josjis ecosystem.
+                        within the JosJis ecosystem.
                     </p>
 
                 </div>
 
                 <div class="app-feature-grid">
 
+                    <!-- Dashboard -->
                     <article class="app-feature-card">
 
-                        <div class="app-feature-icon" aria-hidden="true">
+                        <div
+                            class="app-feature-icon"
+                            aria-hidden="true"
+                        >
                             <span>▦</span>
                         </div>
 
                         <h3>Dashboard</h3>
 
                         <p>
-                            View your application overview
-                            and important ecosystem information.
+                            Connect your wallet and view your
+                            JJS balance and wallet information
+                            on the Polygon network.
                         </p>
 
                         <a href="/dashboard.html">
@@ -164,65 +177,53 @@
 
                     </article>
 
+                    <!-- Staking -->
                     <article class="app-feature-card">
 
-                        <div class="app-feature-icon" aria-hidden="true">
-                            <span>♙</span>
-                        </div>
-
-                        <h3>Member Area</h3>
-
-                        <p>
-                            Access member features and
-                            available wallet-based services.
-                        </p>
-
-                        <a href="/member/">
-                            Enter Member Area
-                            <span aria-hidden="true">→</span>
-                        </a>
-
-                    </article>
-
-                    <article class="app-feature-card">
-
-                        <div class="app-feature-icon" aria-hidden="true">
-                            <span>◈</span>
-                        </div>
-
-                        <h3>My Assets</h3>
-
-                        <p>
-                            View supported wallet assets
-                            on the Polygon network.
-                        </p>
-
-                        <a href="/member/my-assets/">
-                            View My Assets
-                            <span aria-hidden="true">→</span>
-                        </a>
-
-                    </article>
-
-                    <article class="app-feature-card">
-
-                        <div class="app-feature-icon" aria-hidden="true">
+                        <div
+                            class="app-feature-icon"
+                            aria-hidden="true"
+                        >
                             <span>◇</span>
                         </div>
 
                         <h3>Staking</h3>
 
                         <p>
-                            Access the dedicated josjis staking
-                            application.
+                            Access the dedicated JosJis staking
+                            application and explore its available
+                            staking features.
                         </p>
 
                         <a
                             href="https://staking.josjis.dev/"
-                            target="_blank"
-                            rel="noopener noreferrer"
                         >
                             Open Staking
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Liquidity -->
+                    <article class="app-feature-card">
+
+                        <div
+                            class="app-feature-icon"
+                            aria-hidden="true"
+                        >
+                            <span>◈</span>
+                        </div>
+
+                        <h3>Liquidity Center</h3>
+
+                        <p>
+                            Visit the dedicated Liquidity Center
+                            to explore liquidity-related
+                            ecosystem services.
+                        </p>
+
+                        <a href="https://liquidity.josjis.dev/">
+                            Open Liquidity Center
                             <span aria-hidden="true">↗</span>
                         </a>
 
@@ -231,12 +232,15 @@
                 </div>
 
             </div>
+
         </section>
 
+        <!-- Network Information -->
         <section
             class="app-network-section"
             aria-labelledby="app-network-title"
         >
+
             <div class="app-container">
 
                 <div class="app-network-card">
@@ -252,7 +256,7 @@
                         </h2>
 
                         <p>
-                            josjis applications use the Polygon
+                            JosJis applications use the Polygon
                             network for supported Web3 interactions.
                         </p>
 
@@ -280,12 +284,15 @@
                 </div>
 
             </div>
+
         </section>
 
+        <!-- Ecosystem Information -->
         <section
             class="app-section app-ecosystem-section"
             aria-labelledby="app-ecosystem-title"
         >
+
             <div class="app-container">
 
                 <div class="app-ecosystem-content">
@@ -300,7 +307,7 @@
                     </h2>
 
                     <p>
-                        Discover the official josjis website,
+                        Discover the official JosJis website,
                         documentation, community channels,
                         and other ecosystem resources.
                     </p>
@@ -308,8 +315,6 @@
                     <a
                         href="https://josjis.dev/"
                         class="app-button app-button-primary"
-                        target="_blank"
-                        rel="noopener noreferrer"
                     >
                         Visit Official Website
                     </a>
@@ -317,15 +322,13 @@
                 </div>
 
             </div>
+
         </section>
 
     </main>
 
+    <!-- Shared Footer -->
     <div data-josjis-footer></div>
-
-    <script type="module" src="/assets/js/header.js"></script>
-    <script type="module" src="/assets/js/footer.js"></script>
-    <script type="module" src="/assets/js/app.js"></script>
 
 </body>
 </html>
