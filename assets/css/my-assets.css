@@ -1,3 +1,4 @@
+
 :root {
     --assets-primary: var(--josjis-primary, #8b5cf6);
     --assets-primary-hover: var(--josjis-primary-hover, #a78bfa);
@@ -236,6 +237,12 @@ a:focus-visible {
         border-color var(--assets-transition),
         transform var(--assets-transition),
         opacity var(--assets-transition);
+}
+
+/* Preserve the hidden state when button display is customized. */
+
+.assets-button[hidden] {
+    display: none !important;
 }
 
 .assets-button-primary {
@@ -633,7 +640,6 @@ a:focus-visible {
 /* Tablet Responsive */
 
 @media (max-width: 760px) {
-
     .assets-hero {
         padding: 60px 0 42px;
     }
@@ -663,7 +669,6 @@ a:focus-visible {
 /* Mobile Responsive */
 
 @media (max-width: 520px) {
-
     .assets-container {
         padding-right: 15px;
         padding-left: 15px;
@@ -744,7 +749,6 @@ a:focus-visible {
 /* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
