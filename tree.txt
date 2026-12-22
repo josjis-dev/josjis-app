@@ -4,6 +4,7 @@
 │       └── update-tree.yml
 ├── assets
 │   ├── css
+│   │   ├── 404.css
 │   │   ├── app.css
 │   │   ├── dashboard.css
 │   │   └── shared-layout.css
