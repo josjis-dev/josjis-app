@@ -14,7 +14,7 @@ Overview
 
 JosJis App is the application layer of the JosJis ecosystem.
 
-It provides a dedicated environment for user-facing Web3 features while keeping shared infrastructure centralized in the main JosJis repository.
+It provides a dedicated environment for user-facing Web3 features while keeping shared infrastructure centralized in the josjis-code repository.
 
 The application follows a modular architecture to keep its pages, styles, and application-specific components organized.
 
@@ -67,7 +67,7 @@ JosJis App uses a centralized and modular architecture.
 
 Centralized Infrastructure
 
-The following resources are maintained by the main JosJis repository:
+The following resources are maintained by `josjis-code` and served from `https://code.josjis.dev/`:
 
 Resource| Responsibility
 Central Configuration| Shared application and network settings
@@ -79,10 +79,12 @@ Config Loader| Loads and validates central configuration
 
 Main infrastructure:
 
-- Configuration: https://josjis.dev/config/
-- Web3 Core: https://josjis.dev/assets/js/core/
-- Shared Header: https://josjis.dev/assets/js/header.js
-- Shared Footer: https://josjis.dev/assets/js/footer.js
+- Configuration: https://code.josjis.dev/config/
+- Web3 Core: https://code.josjis.dev/core/
+- Public Core Modules: https://code.josjis.dev/core/public/
+- Shared Header: https://code.josjis.dev/components/header.js
+- Shared Footer: https://code.josjis.dev/components/footer.js
+- Shared Layout CSS: https://code.josjis.dev/css/shared-layout.css
 
 Local Application Resources
 
@@ -110,8 +112,7 @@ josjis-app/
 │   ├── css/
 │   │   ├── app.css
 │   │   ├── dashboard.css
-│   │   ├── my-assets.css
-│   │   └── shared-layout.css
+│   │   └── my-assets.css
 │   │
 │   └── js/
 │       ├── components.js
@@ -144,20 +145,20 @@ Technology Stack
 - Centralized application configuration
 - GitHub Pages
 
-Shared Web3 dependencies are maintained by the main JosJis repository.
+Shared Web3 dependencies are maintained by `josjis-code`.
 
 ---
 
 Supported Network
 
 Property| Value
-Network| Polygon Mainnet
-Chain ID| 137
-Native Currency| POL
+Network| Loaded from central configuration
+Chain ID| Loaded from central configuration
+Native Currency| Loaded from central configuration
 Main Token| JosJis (JJS)
 Stablecoin| USDT0
 
-All supported network and contract settings should be obtained from the centralized JosJis configuration.
+The network name, chain ID, native currency, explorer URLs, and contract settings are loaded from the centralized configuration at `https://code.josjis.dev/config/`.
 
 ---
 
@@ -165,7 +166,7 @@ Development Principles
 
 JosJis App follows these principles:
 
-1. Centralized Infrastructure — Reuse the main JosJis Web3 Core and configuration.
+1. Centralized Infrastructure — Reuse `josjis-code` Web3 Core, components, styles, and configuration.
 2. Modular Code — Keep page logic, styles, and reusable components separated.
 3. No Duplicated Core — Do not recreate wallet managers, contract registries, or transaction infrastructure locally.
 4. Configuration-Driven — Avoid hardcoding shared network settings and contract addresses.
