@@ -7,8 +7,7 @@
 │   │   ├── 404.css
 │   │   ├── app.css
 │   │   ├── dashboard.css
-│   │   ├── my-assets.css
-│   │   └── shared-layout.css
+│   │   └── my-assets.css
 │   └── js
 │       ├── pages
 │       │   ├── dashboard.js
