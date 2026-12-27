@@ -51,7 +51,33 @@ function validateConfig(config) {
 async function initializeSharedLayout() {
     await configReady;
 
-    const app = validateConfig(getConfig());
+    const config = getConfig();
+    const app = validateConfig(config);
+    const network = config.network;
+
+    if (
+        !network ||
+        typeof network.name !== "string" ||
+        !Number.isSafeInteger(network.chainId) ||
+        typeof network.nativeCurrency?.symbol !== "string"
+    ) {
+        throw new Error("Central network configuration is incomplete.");
+    }
+
+    const configuredValues = {
+        "network.name": network.name,
+        "network.chainId": network.chainId,
+        "network.nativeCurrency.symbol": network.nativeCurrency.symbol
+    };
+
+    document.querySelectorAll("[data-josjis-config]").forEach(element => {
+        const value = configuredValues[element.dataset.josjisConfig];
+
+        if (value !== undefined && value !== null) {
+            element.textContent = String(value);
+        }
+    });
+
     const headerTarget = getRequiredTarget("[data-josjis-header]");
     const footerTarget = getRequiredTarget("[data-josjis-footer]");
 
