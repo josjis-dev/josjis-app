@@ -13,7 +13,8 @@
 │       ├── pages
 │       │   ├── dashboard.js
 │       │   └── my-assets.js
-│       └── components.js
+│       ├── components.js
+│       └── shared-layout.js
 ├── test
 │   └── app-test.html
 ├── 404.html
