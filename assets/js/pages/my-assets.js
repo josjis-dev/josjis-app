@@ -26,11 +26,9 @@ import {
     getConfig
 } from "https://code.josjis.dev/config/config-loader.js";
 
-import {
-    Wallet,
-    Token,
-    Registry
-} from "https://code.josjis.dev/core/index.js";
+import { Wallet } from "https://code.josjis.dev/core/public/wallet.js";
+import { Token } from "https://code.josjis.dev/core/public/token.js";
+import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 
 
 // ============================================================
