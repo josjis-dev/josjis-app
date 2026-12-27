@@ -12,7 +12,7 @@
  * RESPONSIBILITIES:
  * - Connect and disconnect wallet sessions.
  * - Restore existing wallet sessions.
- * - Monitor Polygon network status.
+ * - Monitor the configured network status.
  * - Display the connected wallet address.
  * - Retrieve JJS balances through Core Token Manager.
  * - Refresh dashboard data automatically.
@@ -79,7 +79,7 @@ const state = {
     initialized: false,
     appConfig: null,
 
-    networkName: "Polygon",
+    networkName: null,
     expectedChainId: null,
     jjsContractAddress: null,
 
@@ -166,8 +166,16 @@ function validateConfiguration() {
         network?.chainId
     );
 
-    state.networkName =
-        network?.name || "Polygon";
+    if (
+        typeof network?.name !== "string" ||
+        !network.name.trim()
+    ) {
+        throw new Error(
+            "Network name is missing from central configuration."
+        );
+    }
+
+    state.networkName = network.name;
 
     const configuredRefreshInterval = Number(
         state.appConfig.staking?.autoRefresh ?? 15000
@@ -499,7 +507,7 @@ function showWrongNetwork(address) {
         "Required: " + state.networkName;
 
     elements.jjsBalance.textContent =
-        "Polygon required";
+        "Configured network required";
 
     elements.connectBtn.style.display =
         "inline-block";
