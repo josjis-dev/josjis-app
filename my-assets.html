@@ -11,7 +11,7 @@
 
     <meta
         name="description"
-        content="View your JJS, POL, and USDT0 wallet balances on Polygon through the JosJis application."
+        content="View your JJS, POL, and USDT0 wallet balances through the JosJis application."
     >
 
     <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
 
     <meta
         property="og:description"
-        content="View your supported wallet assets on Polygon."
+        content="View your supported wallet assets on the configured network."
     >
 
     <meta
@@ -73,7 +73,7 @@
 
             <p>
                 View your supported tokens and native asset
-                directly from your connected Polygon wallet.
+                directly from your connected wallet on the configured network.
             </p>
 
         </div>
@@ -154,12 +154,12 @@
 
                 <div class="assets-network-item">
                     <span>Network</span>
-                    <strong id="network-name">Polygon</strong>
+                    <strong id="network-name">Loading...</strong>
                 </div>
 
                 <div class="assets-network-item">
                     <span>Chain ID</span>
-                    <strong id="network-chain-id">137</strong>
+                    <strong id="network-chain-id">Loading...</strong>
                 </div>
 
                 <div class="assets-network-item">
@@ -220,7 +220,7 @@
 
                                 <span
                                     class="network-badge"
-                                    aria-label="Polygon network"
+                                    aria-label="Configured network"
                                 >
                                     <img
                                         src="https://josjis.dev/assets/images/pol-logo.png"
@@ -264,11 +264,11 @@
                         <a
                             id="jjs-explorer-link"
                             class="asset-explorer-link"
-                            href="https://polygonscan.com/"
+                            
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            View on PolygonScan
+                            View on Block Explorer
                         </a>
 
                     </article>
@@ -312,11 +312,11 @@
                         <a
                             id="pol-explorer-link"
                             class="asset-explorer-link"
-                            href="https://polygonscan.com/"
+                            
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            View on PolygonScan
+                            View on Block Explorer
                         </a>
 
                     </article>
@@ -341,7 +341,7 @@
 
                                 <span
                                     class="network-badge"
-                                    aria-label="Polygon network"
+                                    aria-label="Configured network"
                                 >
                                     <img
                                         src="https://josjis.dev/assets/images/pol-logo.png"
@@ -385,11 +385,11 @@
                         <a
                             id="usdt0-explorer-link"
                             class="asset-explorer-link"
-                            href="https://polygonscan.com/"
+                            
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            View on PolygonScan
+                            View on Block Explorer
                         </a>
 
                     </article>
@@ -418,8 +418,8 @@
                 </h2>
 
                 <p>
-                    Token balances are retrieved from the Polygon
-                    blockchain using the JosJis Core infrastructure.
+                    Token balances are retrieved from the configured blockchain
+                    network using josjis-code infrastructure.
                     This page only reads wallet information and does
                     not transfer or approve tokens.
                 </p>
