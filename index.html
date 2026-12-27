@@ -53,26 +53,17 @@
         rel="stylesheet"
     >
 
-    <!-- Application Styles -->
+    <!-- Shared JosJis Layout -->
+    <link rel="stylesheet" href="https://code.josjis.dev/css/shared-layout.css">
     <link rel="stylesheet" href="/assets/css/app.css">
-
-    <!-- Centralized JosJis Layout -->
-    <script
-        type="module"
-        src="https://josjis.dev/assets/js/header.js"
-    ></script>
-
-    <script
-        type="module"
-        src="https://josjis.dev/assets/js/footer.js"
-    ></script>
+    <script type="module" src="/assets/js/shared-layout.js"></script>
 
 </head>
 
 <body>
 
     <!-- Shared Header -->
-    <div data-josjis-header></div>
+    <div data-josjis-header-mode="app" data-josjis-header></div>
 
     <!-- Main Content -->
     <main id="main-content">
@@ -251,8 +242,8 @@
                             SUPPORTED NETWORK
                         </span>
 
-                        <h2 id="app-network-title">
-                            Polygon Mainnet
+                        <h2 id="app-network-title" data-josjis-config="network.name">
+                            Loading network...
                         </h2>
 
                         <p>
@@ -266,17 +257,17 @@
 
                         <div class="app-network-item">
                             <span>Network</span>
-                            <strong>Polygon</strong>
+                            <strong data-josjis-config="network.name">Loading...</strong>
                         </div>
 
                         <div class="app-network-item">
                             <span>Chain ID</span>
-                            <strong>137</strong>
+                            <strong data-josjis-config="network.chainId">--</strong>
                         </div>
 
                         <div class="app-network-item">
                             <span>Native Currency</span>
-                            <strong>POL</strong>
+                            <strong data-josjis-config="network.nativeCurrency.symbol">--</strong>
                         </div>
 
                     </div>

@@ -216,6 +216,8 @@
         let modal = null;
         let wallet = null;
         let initialized = false;
+        let expectedChainId = null;
+        let expectedNetworkName = "Configured network";
         let unsubscribeSession = null;
         let currentSnapshot = null;
 
@@ -297,7 +299,7 @@
             const connected = Boolean(snapshot.connected);
             const address = snapshot.address ?? null;
             const chainId = normalizeChainId(snapshot.chainId);
-            const isPolygon = chainId === 137;
+            const isPolygon = chainId === expectedChainId;
             const ready = Boolean(snapshot.ready);
 
             if (connected && address) {
@@ -306,11 +308,11 @@
                 walletAddress.textContent = address;
 
                 if (isPolygon) {
-                    networkStatus.textContent = "Polygon (Chain ID: 137)";
+                    networkStatus.textContent = `${expectedNetworkName} (Chain ID: ${expectedChainId})`;
                     networkStatus.style.color = "#55d6a5";
                 } else {
                     networkStatus.textContent =
-                        `Chain ID: ${chainId ?? "Unknown"} (Not Polygon)`;
+                        `Chain ID: ${chainId ?? "Unknown"} (Expected ${expectedNetworkName})`;
                     networkStatus.style.color = "#ffb45e";
                 }
             } else {
@@ -385,7 +387,7 @@
                 log("Loading central configuration...");
 
                 const configModule = await import(
-                    "https://josjis.dev/config/config-loader.js"
+                    "https://code.josjis.dev/config/config-loader.js"
                 );
 
                 await configModule.configReady;
@@ -404,28 +406,59 @@
                     metadataUrl: config.appKit?.metadata?.url
                 });
 
-                if (Number(config.network?.chainId) !== 137) {
+                expectedChainId = Number(config.network?.chainId);
+                expectedNetworkName = String(config.network?.name || "Configured network");
+
+                if (!Number.isSafeInteger(expectedChainId) || expectedChainId <= 0) {
                     throw new Error(
-                        "Central configuration does not specify Polygon chain ID 137."
+                        "Central configuration contains an invalid network chain ID."
                     );
                 }
 
-                log("Polygon configuration validated.");
-                log("Loading central JosJis Core...");
+                if (
+                    Number.isSafeInteger(Number(config.app?.defaultChainId)) &&
+                    Number(config.app.defaultChainId) !== expectedChainId
+                ) {
+                    throw new Error(
+                        "Central application and network chain IDs do not match."
+                    );
+                }
 
-                const core = await import(
-                    "https://josjis.dev/assets/js/core/index.js"
-                );
+                log("Central network configuration validated.", {
+                    network: expectedNetworkName,
+                    chainId: expectedChainId
+                });
+                log("Loading focused JosJis Core modules...");
+
+                const [appKitModule, walletModule, registryModule, tokenModule] = await Promise.all([
+                    import("https://code.josjis.dev/core/public/appkit.js"),
+                    import("https://code.josjis.dev/core/public/wallet.js"),
+                    import("https://code.josjis.dev/core/public/registry.js"),
+                    import("https://code.josjis.dev/core/public/token.js")
+                ]);
+
+                const core = {
+                    ...appKitModule,
+                    ...walletModule,
+                    ...registryModule,
+                    ...tokenModule
+                };
 
                 if (!core.AppKit?.modal) {
                     throw new Error(
-                        "AppKit modal is unavailable in central Core."
+                        "AppKit modal is unavailable in josjis-code."
                     );
                 }
 
                 if (!core.Wallet) {
                     throw new Error(
-                        "Wallet module is unavailable in central Core."
+                        "Wallet module is unavailable in josjis-code."
+                    );
+                }
+
+                if (!core.Registry || !core.Token) {
+                    throw new Error(
+                        "Registry or Token module is unavailable in josjis-code."
                     );
                 }
 

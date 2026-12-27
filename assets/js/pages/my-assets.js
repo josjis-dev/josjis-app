@@ -24,13 +24,11 @@
 import {
     configReady,
     getConfig
-} from "https://josjis.dev/config/config-loader.js";
+} from "https://code.josjis.dev/config/config-loader.js";
 
-import {
-    Wallet,
-    Token,
-    Registry
-} from "https://josjis.dev/assets/js/core/index.js";
+import { Wallet } from "https://code.josjis.dev/core/public/wallet.js";
+import { Token } from "https://code.josjis.dev/core/public/token.js";
+import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 
 
 // ============================================================
