@@ -31,7 +31,7 @@
 // 1. IMPORT CENTRALIZED CORE
 // ============================================================
 
-import { Registry } from "https://josjis.dev/assets/js/core/index.js";
+import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 
 const JJS_CONTRACT = Registry?.CONTRACTS?.JJS?.address ?? "";
 
