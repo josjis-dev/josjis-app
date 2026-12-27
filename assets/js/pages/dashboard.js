@@ -36,13 +36,13 @@
 import {
     configReady,
     getConfig
-} from "https://josjis.dev/config/config-loader.js";
+} from "https://code.josjis.dev/config/config-loader.js";
 
 import {
     Registry,
     Token,
     AppKit
-} from "https://josjis.dev/assets/js/core/index.js";
+} from "https://code.josjis.dev/core/index.js";
 
 import {
     showJJSAlert
