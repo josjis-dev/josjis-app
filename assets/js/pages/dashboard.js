@@ -42,6 +42,8 @@ import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 import { Token } from "https://code.josjis.dev/core/public/token.js";
 import { AppKit } from "https://code.josjis.dev/core/public/appkit.js";
 
+import { startCrossOriginWalletSync } from "../wallet-bridge.js";
+
 import {
     showJJSAlert
 } from "../components.js";
@@ -1107,6 +1109,8 @@ async function initializeDashboard() {
         );
 
         registerWalletListeners();
+
+        startCrossOriginWalletSync();
 
         state.initialized = true;
 
