@@ -13,7 +13,8 @@
 │       │   ├── dashboard.js
 │       │   └── my-assets.js
 │       ├── components.js
-│       └── shared-layout.js
+│       ├── shared-layout.js
+│       └── wallet-bridge.js
 ├── test
 │   └── app-test.html
 ├── 404.html
