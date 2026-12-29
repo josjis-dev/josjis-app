@@ -12,7 +12,7 @@
  * ARCHITECTURE:
  * - Uses the centralized JosJis configuration.
  * - Uses the shared JosJis Core modules.
- * - Uses the existing Reown AppKit wallet session.
+ * - Uses the central JosJis wallet broker session.
  * - Uses Core Token Manager for blockchain balance reads.
  * - Does not create a separate wallet or RPC provider.
  */
@@ -26,8 +26,7 @@ import {
     getConfig
 } from "https://code.josjis.dev/config/config-loader.js";
 
-import { Wallet } from "https://code.josjis.dev/core/public/wallet.js";
-import { startCrossOriginWalletSync } from "./wallet-bridge.js";
+import { Wallet, startCrossOriginWalletSync } from "../wallet-bridge.js";
 import { Token } from "https://code.josjis.dev/core/public/token.js";
 import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 
@@ -858,7 +857,7 @@ async function initializeMyAssets() {
 
         registerEventListeners();
 
-        startCrossOriginWalletSync();
+        await startCrossOriginWalletSync();
 
         state.unsubscribeSession = Wallet.subscribeSession(
             handleWalletSession,

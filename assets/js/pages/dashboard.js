@@ -21,12 +21,12 @@
  * ARCHITECTURE:
  * - Uses the centralized configuration loader.
  * - Uses Core Modules from the main JosJis website.
- * - Uses the existing Reown AppKit instance.
+ * - Uses the central JosJis wallet broker.
  * - Uses shared UI components.
  *
  * IMPORTANT:
  * - Do not duplicate Core Web3 infrastructure.
- * - Do not create another AppKit instance.
+ * - Wallet connection requests are handled by the central wallet host.
  */
 
 // ============================================================
@@ -40,15 +40,13 @@ import {
 
 import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 import { Token } from "https://code.josjis.dev/core/public/token.js";
-import { AppKit } from "https://code.josjis.dev/core/public/appkit.js";
-
-import { startCrossOriginWalletSync } from "../wallet-bridge.js";
+import { Wallet, startCrossOriginWalletSync } from "../wallet-bridge.js";
 
 import {
     showJJSAlert
 } from "../components.js";
 
-const modal = AppKit.modal;
+const modal = Wallet.modal;
 
 
 // ============================================================
@@ -1110,7 +1108,7 @@ async function initializeDashboard() {
 
         registerWalletListeners();
 
-        startCrossOriginWalletSync();
+        await startCrossOriginWalletSync();
 
         state.initialized = true;
 
