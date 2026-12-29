@@ -26,7 +26,7 @@ import {
     getConfig
 } from "https://code.josjis.dev/config/config-loader.js";
 
-import { Wallet, startCrossOriginWalletSync } from "./wallet-bridge.js";
+import { Wallet, startCrossOriginWalletSync } from "../wallet-bridge.js";
 import { Token } from "https://code.josjis.dev/core/public/token.js";
 import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 
