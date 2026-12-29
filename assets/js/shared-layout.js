@@ -79,7 +79,7 @@ async function initializeSharedLayout() {
     });
 
     const headerTarget = getRequiredTarget("[data-josjis-header]");
-    const footerTarget = getRequiredTarget("[data-josjis-footer]");
+    const footerTarget = getRequiredTarget("[data-josjis-app-footer]");
 
     mountHeader(headerTarget, {
         mode: "app"
