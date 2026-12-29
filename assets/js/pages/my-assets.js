@@ -27,6 +27,7 @@ import {
 } from "https://code.josjis.dev/config/config-loader.js";
 
 import { Wallet } from "https://code.josjis.dev/core/public/wallet.js";
+import { startCrossOriginWalletSync } from "./wallet-bridge.js";
 import { Token } from "https://code.josjis.dev/core/public/token.js";
 import { Registry } from "https://code.josjis.dev/core/public/registry.js";
 
@@ -856,6 +857,8 @@ async function initializeMyAssets() {
         validateCoreModules();
 
         registerEventListeners();
+
+        startCrossOriginWalletSync();
 
         state.unsubscribeSession = Wallet.subscribeSession(
             handleWalletSession,
